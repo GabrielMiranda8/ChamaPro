@@ -4,7 +4,7 @@
 
 export const environment = {
   production: false,
-  apiUrl: 'https://api-chamapro.onrender.com',
+  apiUrl: 'https://solid-disco-p7r5vxg67x7q3xj9-8080.app.github.dev',
   cloudinary: {
     cloudName: 'roumjjzl',
     uploadPreset: 'chamapro_perfil', // preset "Unsigned"
