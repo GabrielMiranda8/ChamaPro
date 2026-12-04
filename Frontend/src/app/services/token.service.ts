@@ -37,8 +37,11 @@ export class TokenService {
     const tokenModel = new TokenModel();
 
     try {
-      const tokenBase64 = salvo.token.split('.')[1];
-      const tokenvJson = atob(tokenBase64);
+      // JWT usa base64url (- e _ no lugar de + e /) e pode ter acentos (UTF-8)
+      let tokenBase64 = salvo.token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+      while (tokenBase64.length % 4) { tokenBase64 += '='; }
+      const bytes = Uint8Array.from(atob(tokenBase64), c => c.charCodeAt(0));
+      const tokenvJson = new TextDecoder('utf-8').decode(bytes);
       const token = JSON.parse(tokenvJson);
       tokenModel.id = token.id;
       tokenModel.nome = token.nome;
