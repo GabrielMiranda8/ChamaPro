@@ -4,7 +4,7 @@ import { NavController, ToastController } from '@ionic/angular';
 import { IonContent, IonButton, IonIcon, IonSpinner } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import {
-  accessibilityOutline, chevronBackOutline, personOutline, eyeOutline,
+  accessibilityOutline, chevronBackOutline, arrowBackOutline, personOutline, eyeOutline,
   arrowForwardOutline,
 } from 'ionicons/icons';
 import { forkJoin, Observable, of } from 'rxjs';
@@ -56,7 +56,7 @@ export class AddCaracteristicaPage implements OnInit {
     private navController: NavController,
   ) {
     addIcons({
-      accessibilityOutline, chevronBackOutline, personOutline, eyeOutline,
+      accessibilityOutline, chevronBackOutline, arrowBackOutline, personOutline, eyeOutline,
       arrowForwardOutline,
     });
   }

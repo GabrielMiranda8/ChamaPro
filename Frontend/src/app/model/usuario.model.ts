@@ -12,7 +12,7 @@ export class UsuarioModel {
     nota: number
     tipo: string;
     fotoUrl: string;
-    endereco: EnderecoModel;
+    endereco: EnderecoModel | null;
     caracteristicas: CaracteristicaModel[];
 
     constructor(){

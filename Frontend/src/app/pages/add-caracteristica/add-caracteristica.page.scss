@@ -48,8 +48,8 @@ $branco: #ffffff;
 }
 
 .back-button {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border-radius: 12px;
   border: 1.5px solid $borda;
   background: $branco;
@@ -187,12 +187,11 @@ $branco: #ffffff;
     font-weight: 600;
   }
 
-  // Categoria "sabe atender" fica azul quando ativa, pra diferenciar
-  // visualmente das características que o próprio usuário tem.
+  // Categoria "sabe atender" também usa o laranja da marca.
   &--lida.chip--ativo {
-    background: $azul-light;
-    border-color: $azul;
-    color: $azul;
+    background: $laranja-light;
+    border-color: $laranja;
+    color: $laranja;
   }
 }
 

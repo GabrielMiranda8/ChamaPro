@@ -8,7 +8,7 @@ import { NavController } from '@ionic/angular';
 import { ActivatedRoute } from '@angular/router';
 import { addIcons } from 'ionicons';
 import {
-  chevronBackOutline, starOutline, star, chatbubbleEllipsesOutline,
+  chevronBackOutline, arrowBackOutline, starOutline, star, chatbubbleEllipsesOutline,
   checkmarkCircleOutline, timeOutline,
 } from 'ionicons/icons';
 import { forkJoin, of } from 'rxjs';
@@ -71,6 +71,7 @@ export class AvaliacaoPage implements OnInit {
   ) {
     addIcons({
       'chevron-back-outline': chevronBackOutline,
+      'arrow-back-outline': arrowBackOutline,
       'star-outline': starOutline,
       star,
       'chatbubble-ellipses-outline': chatbubbleEllipsesOutline,

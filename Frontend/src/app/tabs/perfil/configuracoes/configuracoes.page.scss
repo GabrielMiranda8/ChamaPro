@@ -4,23 +4,32 @@
 
 .config-header {
   background: #e8632a;
-  padding: 50px 16px 24px;
+  padding: 50px 16px 22px;
   border-bottom-left-radius: 20px;
   border-bottom-right-radius: 20px;
   color: white;
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 12px;
 
+  // Seta de voltar sobre fundo laranja: quadrado translúcido (padrão do app)
   .back-btn {
-    --color: white;
-    --padding-start: 4px;
-    --padding-end: 4px;
+    --background: rgba(255, 255, 255, 0.2);
+    --background-hover: rgba(255, 255, 255, 0.3);
+    --background-activated: rgba(255, 255, 255, 0.35);
+    --color: #fff;
+    --border-radius: 12px;
+    --padding-start: 0;
+    --padding-end: 0;
+    --padding-top: 0;
+    --padding-bottom: 0;
+    --box-shadow: none;
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
     margin: 0;
 
-    ion-icon {
-      font-size: 24px;
-    }
+    ion-icon { font-size: 22px; }
   }
 
   h2 {

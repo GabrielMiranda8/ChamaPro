@@ -21,7 +21,6 @@ import { CaracteristicaUsuarioService } from 'src/app/services/caracteristica-us
 import { CaracteristicaUsuarioModel } from 'src/app/model/caracteristica-usuario.model';
 import { forkJoin, Observable, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
-import { EnderecoService } from 'src/app/services/endereco.service';
 import { LoadingController } from '@ionic/angular';
 
 @Component({
@@ -41,13 +40,13 @@ export class CadastroPage implements OnInit {
   showSenha = signal(false);
   showConfirmarSenha = signal(false);
   formGroup: FormGroup;
+  etapa = 1; // 1 = dados de acesso, 2 = dados necessários
 
   constructor(
     private formBuilder: FormBuilder,
     private usuarioService: UsuarioService,
     private caracteristicaService: CaracteristicaService,
     private caracteristicaUsuarioService: CaracteristicaUsuarioService,
-    private enderecoService: EnderecoService,
     private toastController: ToastController,
     private navController: NavController,
     private loadingController: LoadingController,
@@ -61,13 +60,6 @@ export class CadastroPage implements OnInit {
       confirmarSenha: ['', Validators.required],
       dtNasc: ['', Validators.required],
       cpf: ['', [Validators.required, Validators.minLength(11)]],
-      cep: ['', Validators.required],
-      rua: ['', Validators.required],
-      bairro: ['', Validators.required],
-      cidade: ['', Validators.required],
-      numero: ['', Validators.required],
-      complemento: [''],
-      referencia: [''],
       caracteristicas: [[]],
       caracteristicasLida: [[]],
       isProfissional: [false],
@@ -89,12 +81,8 @@ export class CadastroPage implements OnInit {
   toggleSenha() { this.showSenha.update(v => !v); }
   toggleConfirmarSenha() { this.showConfirmarSenha.update(v => !v); }
 
-  // Cadastro
-  // Validação manual (alem dos Validators do FormGroup) porque campos como
-  // data, CPF e CEP tem mascara propria e precisam de checagem específicae
-
-  async salvar() {
-
+  // Etapa 1 -> etapa 2: confere só os dados de acesso
+  async continuar() {
     const v = this.formGroup.value;
 
     if (!v.nome?.trim()) {
@@ -109,16 +97,39 @@ export class CadastroPage implements OnInit {
     if (v.senha !== v.confirmarSenha) {
       await this.exibirMensagem('As senhas não coincidem.'); return;
     }
+
+    this.etapa = 2;
+  }
+
+  // Na etapa 2 volta para a etapa 1; na etapa 1 volta para o login
+  voltar() {
+    if (this.etapa === 2) {
+      this.etapa = 1;
+    } else {
+      this.navController.navigateBack('/login');
+    }
+  }
+
+  // Cadastro
+  // Validação manual (alem dos Validators do FormGroup) porque campos como
+  // data e CPF tem mascara propria e precisam de checagem específicae
+
+  async salvar() {
+
+    // Na etapa 1 o botão só avança para a etapa 2
+    if (this.etapa === 1) {
+      this.continuar();
+      return;
+    }
+
+    const v = this.formGroup.value;
+
     if (!this.validarData(v.dtNasc)) {
       await this.exibirMensagem('Informe uma data válida (dd/mm/aaaa).'); return;
     }
     if (!v.cpf || v.cpf.replace(/\D/g, '').length < 11) {
       await this.exibirMensagem('Informe um CPF válido.'); return;
     }
-    if (!v.cep || v.cep.replace(/\D/g, '').length < 8) {
-      await this.exibirMensagem('Informe um CEP válido.'); return;
-    }
-
     // O input usa máscara dd/mm/aaaa mas o backend espera Date
     const partes = v.dtNasc.split('/');
     const dtNascDate = new Date(
@@ -133,13 +144,7 @@ export class CadastroPage implements OnInit {
     usuario.senha = v.senha;
     usuario.cpf = v.cpf;
     usuario.dtNasc = dtNascDate;
-    usuario.endereco.cep = v.cep;
-    usuario.endereco.rua = v.rua;
-    usuario.endereco.bairro = v.bairro;
-    usuario.endereco.cidade = v.cidade;
-    usuario.endereco.numero = Number(v.numero);
-    usuario.endereco.complemento = v.complemento;
-    usuario.endereco.referencia = v.referencia;
+    usuario.endereco = null; // o endereço é preenchido depois do login
     usuario.tipo = v.isProfissional ? 'PROFISSIONAL' : 'CLIENTE';
     // As características não vão dentro do usuário: cada uma vira um
     // registro próprio (CaracteristicaUsuario) salvo depois, em salvarCaracteristicas().
@@ -255,7 +260,7 @@ export class CadastroPage implements OnInit {
 
   // ─── Máscaras de input ──────────────────────────────────────────────────────
   // Cada uma remove tudo que não é dígito e reinsere os separadores enquanto
-  // o usuário digita (dd/mm/aaaa, xxx.xxx.xxx-xx, xxxxx-xxx).
+  // o usuário digita (dd/mm/aaaa, xxx.xxx.xxx-xx).
 
   mascaraData(event: Event) {
     let valor = (event.target as HTMLInputElement).value;
@@ -272,39 +277,6 @@ export class CadastroPage implements OnInit {
     valor = valor.replace(/^(\d{3})\.(\d{3})(\d)/, '$1.$2.$3');
     valor = valor.replace(/\.(\d{3})(\d)/, '.$1-$2');
     this.formGroup.patchValue({ cpf: valor }, { emitEvent: false });
-  }
-
-  mascaraCep(event: Event) {
-    let valor = (event.target as HTMLInputElement).value;
-    valor = valor.replace(/\D/g, '');
-    valor = valor.replace(/^(\d{5})(\d)/, '$1-$2');
-    this.formGroup.patchValue({ cep: valor }, { emitEvent: false });
-
-    const cepLimpo = valor.replace(/\D/g, '');
-    if (cepLimpo.length === 8) {
-      this.buscarEnderecoPorCep(cepLimpo);
-    }
-  }
-
-  private buscarEnderecoPorCep(cep: string): void {
-    this.enderecoService.buscarPorCep(cep).subscribe({
-      next: (dados) => {
-        if (dados.erro) {
-          this.exibirMensagem('CEP não encontrado.');
-          return;
-        }
-
-        this.formGroup.patchValue({
-          rua: dados.logradouro,
-          bairro: dados.bairro,
-          cidade: dados.localidade,
-        });
-      },
-      error: (err) => {
-        console.log('Erro ao buscar CEP: ', err);
-        this.exibirMensagem('Não foi possível buscar o CEP. Preencha manualmente.');
-      }
-    });
   }
 
   // Confere se a data digitada é válida (ex: rejeita 31/02/2024) e não está no futuro.

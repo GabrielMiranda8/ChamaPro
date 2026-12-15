@@ -76,3 +76,30 @@ ion-modal {
 ion-input, ion-textarea, ion-select {
   --border-radius: 14px;
 }
+
+:root {
+  --cp-fundo: #f7f7f8;
+  --cp-card: #ffffff;
+  --cp-borda: #ebebed;
+
+  --cp-tinta: #1a1a1a;
+  --cp-texto-2: #666666;
+  --cp-texto-3: #9a9aa0;
+
+  --cp-laranja: #E8632A;
+  --cp-laranja-escuro: #cf531d;
+  --cp-laranja-suave: #fff1e8;
+  --cp-laranja-borda: #ffd2b8;
+
+  --cp-violeta: #7c5cff;
+  --cp-violeta-suave: #efeaff;
+  --cp-verde: #1f9d55;
+  --cp-verde-suave: #e3f6ea;
+  --cp-vermelho: #d93025;
+  --cp-vermelho-suave: #fdeaea;
+
+  --cp-r-chip: 14px;
+  --cp-r-btn: 16px;
+  --cp-r-card: 20px;
+  --cp-fonte-titulo: inherit;
+}

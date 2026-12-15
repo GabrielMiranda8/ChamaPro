@@ -9,11 +9,11 @@
           alt="Logo" class="logo-img" />
       </div>
       <h1 class="cadastro-title">Criar Conta</h1>
-      <p class="cadastro-subtitle">Preencha seus dados para começar</p>
+      <p class="cadastro-subtitle">{{ etapa === 1 ? 'Dados de acesso' : 'Dados necessários' }} · Etapa {{ etapa }} de 2</p>
     </div>
 
     <!-- Voltar -->
-    <ion-button fill="clear" class="back-btn" routerLink="/login">
+    <ion-button fill="clear" class="back-btn" (click)="voltar()">
       <ion-icon slot="start" name="arrow-back-outline"></ion-icon>
       Voltar
     </ion-button>
@@ -21,6 +21,7 @@
     <!-- Formulário -->
     <form [formGroup]="formGroup" (ngSubmit)="salvar()" novalidate class="cadastro-form">
 
+      @if (etapa === 1) {
       <!-- Nome -->
       <div class="field-group">
         <ion-label class="field-label">Nome completo</ion-label>
@@ -56,6 +57,23 @@
         </div>
       </div>
 
+      <!-- Sou Profissional -->
+      <div class="profissional-row">
+        <div class="profissional-left">
+          <div class="profissional-icon">
+            <ion-icon name="briefcase-outline"></ion-icon>
+          </div>
+          <div>
+            <span class="profissional-title">Sou Profissional</span>
+            <span class="profissional-desc">Quero oferecer meus serviços</span>
+          </div>
+        </div>
+        <ion-toggle formControlName="isProfissional" class="profissional-toggle"></ion-toggle>
+      </div>
+
+      }
+
+      @if (etapa === 2) {
       <!-- Data de nascimento + CPF -->
       <div class="field-row">
         <div class="field-group flex-1">
@@ -73,79 +91,15 @@
         </div>
       </div>
 
-      <!-- CEP -->
-      <!-- CEP -->
-      <div class="field-group">
-        <ion-label class="field-label">CEP</ion-label>
-        <ion-input class="input" type="text" placeholder="35920-000" formControlName="cep" maxlength="9"
-          inputmode="numeric" required (ionInput)="mascaraCep($event)"></ion-input>
-      </div>
-
-      <!-- Rua + Número -->
-      <div class="field-row">
-        <div class="field-group" style="flex: 2;">
-          <ion-label class="field-label">Rua</ion-label>
-          <ion-input class="input" type="text" placeholder="Rua das Acácias" formControlName="rua" required></ion-input>
-        </div>
-
-        <div class="field-group flex-1">
-          <ion-label class="field-label">Número</ion-label>
-          <ion-input class="input" type="text" placeholder="120" formControlName="numero" inputmode="numeric"
-            required></ion-input>
-        </div>
-      </div>
-
-      <!-- Bairro + Cidade -->
-      <div class="field-row">
-        <div class="field-group flex-1">
-          <ion-label class="field-label">Bairro</ion-label>
-          <ion-input class="input" type="text" placeholder="Centro" formControlName="bairro" required></ion-input>
-        </div>
-
-        <div class="field-group flex-1">
-          <ion-label class="field-label">Cidade</ion-label>
-          <ion-input class="input" type="text" placeholder="Coronel Fabriciano" formControlName="cidade"
-            required></ion-input>
-        </div>
-      </div>
-
-      <!-- Complemento + Referência -->
-      <div class="field-row">
-        <div class="field-group flex-1">
-          <ion-label class="field-label">Complemento</ion-label>
-          <ion-input class="input" type="text" placeholder="Bloco B, Apto 301"
-            formControlName="complemento"></ion-input>
-        </div>
-
-        <div class="field-group flex-1">
-          <ion-label class="field-label">Referência</ion-label>
-          <ion-input class="input" type="text" placeholder="Perto da praça" formControlName="referencia"></ion-input>
-        </div>
-      </div>
-
       <!-- Acessibilidade -->
       <div class="field-group">
-        <ion-label class="field-label">Características</ion-label>
+        <ion-label class="field-label">Características (opcional)</ion-label>
         <ion-select class="input select-input" okText="Confirmar" cancelText="Cancelar"
           placeholder="Selecione suas características" [multiple]="true" formControlName="caracteristicas">
           @for (carac of todasCaracteristicas; track carac.id) {
           <ion-select-option [value]="carac">{{ carac.nome }}</ion-select-option>
           }
         </ion-select>
-      </div>
-
-      <!-- Sou Profissional -->
-      <div class="profissional-row">
-        <div class="profissional-left">
-          <div class="profissional-icon">
-            <ion-icon name="briefcase-outline"></ion-icon>
-          </div>
-          <div>
-            <span class="profissional-title">Sou Profissional</span>
-            <span class="profissional-desc">Quero oferecer meus serviços</span>
-          </div>
-        </div>
-        <ion-toggle formControlName="isProfissional" class="profissional-toggle"></ion-toggle>
       </div>
 
       @if (formGroup.value.isProfissional) {
@@ -160,9 +114,11 @@
       </div>
       }
 
+      }
+
       <!-- Submit -->
       <ion-button type="submit" expand="block" class="submit-btn">
-        Cadastrar
+        {{ etapa === 1 ? 'Continuar' : 'Cadastrar' }}
       </ion-button>
 
       <!-- Link login -->

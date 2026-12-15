@@ -6,7 +6,7 @@ import {
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import {
-  briefcaseOutline, arrowForwardOutline, chevronBackOutline,
+  briefcaseOutline, arrowForwardOutline, chevronBackOutline, arrowBackOutline,
   handLeftOutline, eyeOutline, earOutline, accessibilityOutline,
   bodyOutline, micOutline, chatbubbleOutline, trashOutline,
 } from 'ionicons/icons';
@@ -69,7 +69,7 @@ export class AddServicoPage implements OnInit {
     private tokenService: TokenService,
   ) {
     addIcons({
-      briefcaseOutline, arrowForwardOutline, chevronBackOutline,
+      briefcaseOutline, arrowForwardOutline, chevronBackOutline, arrowBackOutline,
       handLeftOutline, eyeOutline, earOutline, accessibilityOutline,
       bodyOutline, micOutline, chatbubbleOutline, trashOutline,
     });

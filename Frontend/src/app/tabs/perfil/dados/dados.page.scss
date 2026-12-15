@@ -26,7 +26,7 @@
   .avatar {
     width: 80px;
     height: 80px;
-    border-radius: 18px;
+    border-radius: 16px;
     background: rgba(255, 255, 255, 0.25);
     border: 2px solid rgba(255, 255, 255, 0.6);
     display: flex;
@@ -73,8 +73,19 @@
 }
 
 .back-btn {
-  --color: #e8632a;
+  --background: #ffffff;
+  --background-hover: #f7f7f8;
+  --background-activated: #f7f7f8;
+  --color: #1a1a1a;
+  --border-radius: 12px;
+  --padding-start: 12px;
+  --padding-end: 14px;
+  --box-shadow: none;
+  border: 1.5px solid #ebebed;
+  border-radius: 12px;
+  height: 40px;
   font-size: 14px;
+  font-weight: 500;
 }
 
 // ── Lista de informações ─────────────────────────────────

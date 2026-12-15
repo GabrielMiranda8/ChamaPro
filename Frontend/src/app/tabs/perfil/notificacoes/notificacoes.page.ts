@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { IonContent, IonIcon } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import {
-  chevronBackOutline, closeOutline, notificationsOffOutline, timeOutline, hourglassOutline,
+  chevronBackOutline, arrowBackOutline, closeOutline, notificationsOffOutline, timeOutline, hourglassOutline,
   chatbubbleEllipsesOutline, checkmarkCircleOutline, constructOutline, starOutline,
   closeCircleOutline, banOutline,
 } from 'ionicons/icons';
@@ -24,7 +24,7 @@ export class NotificacoesPage implements OnInit {
 
   constructor(private notificacaoService: NotificacaoService, private router: Router) {
     addIcons({
-      chevronBackOutline, closeOutline, notificationsOffOutline, timeOutline, hourglassOutline,
+      chevronBackOutline, arrowBackOutline, closeOutline, notificationsOffOutline, timeOutline, hourglassOutline,
       chatbubbleEllipsesOutline, checkmarkCircleOutline, constructOutline, starOutline,
       closeCircleOutline, banOutline,
     });

@@ -7,7 +7,7 @@ import {
   IonContent, IonIcon, IonSpinner, ToastController,
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
-import { chevronBackOutline, sendOutline, chatbubbleEllipsesOutline } from 'ionicons/icons';
+import { chevronBackOutline, arrowBackOutline, sendOutline, chatbubbleEllipsesOutline } from 'ionicons/icons';
 
 import { MensagemModel } from 'src/app/model/mensagem.model';
 import { PedidoModel } from 'src/app/model/pedido.model';
@@ -52,6 +52,7 @@ export class ChatPage implements OnInit, OnDestroy {
   ) {
     addIcons({
       'chevron-back-outline': chevronBackOutline,
+      'arrow-back-outline': arrowBackOutline,
       'send-outline': sendOutline,
       'chatbubble-ellipses-outline': chatbubbleEllipsesOutline,
     });
