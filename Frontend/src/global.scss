@@ -35,3 +35,44 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+
+/* ─── Visual do ChamaPro: cantos mais arredondados e botões mais amigáveis ─── */
+:root {
+  --chamapro-laranja: #ff6b00;
+  --chamapro-laranja-claro: #fff1e8;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+
+  &:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+}
+
+ion-button {
+  --border-radius: 16px;
+  --box-shadow: 0 4px 14px rgba(255, 107, 0, 0.25);
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+ion-toast {
+  --border-radius: 18px;
+}
+
+ion-alert {
+  --border-radius: 22px;
+}
+
+ion-modal {
+  --border-radius: 28px;
+}
+
+ion-input, ion-textarea, ion-select {
+  --border-radius: 14px;
+}
