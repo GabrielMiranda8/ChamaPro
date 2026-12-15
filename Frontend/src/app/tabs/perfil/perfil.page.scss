@@ -1,19 +1,21 @@
 .perfil-content {
-  --background: #f5f5f5;
+  --background: var(--cp-fundo);
+  --padding-bottom: 24px;
 }
 
+// ─── Cabeçalho ───────────────────────────────────────────────────────────────
 .perfil-header {
-  background: #ff6b00;
-  padding: 50px 24px 35px;
-  border-bottom-left-radius: 30px;
-  border-bottom-right-radius: 30px;
-  color: white;
+  background: var(--cp-laranja);
+  padding: 56px 22px 34px;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+  color: #fff;
 }
 
 .header-top h2 {
-  font-size: 24px;
+  margin: 0 0 24px;
+  font-size: 26px;
   font-weight: 700;
-  margin-bottom: 30px;
 }
 
 .user-info {
@@ -23,10 +25,12 @@
 }
 
 .avatar {
-  width: 72px;
-  height: 72px;
-  background: #ffa366;
-  border-radius: 20px;
+  width: 76px;
+  height: 76px;
+  min-width: 76px;
+  border-radius: var(--cp-r-card);
+  background: rgba(255, 255, 255, 0.25);
+  border: 2px solid rgba(255, 255, 255, 0.6);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -39,16 +43,21 @@
   }
 
   span {
+    font-family: var(--cp-fonte-titulo);
     font-size: 28px;
-    font-weight: bold;
-    color: white;
+    font-weight: 700;
+    color: #fff;
   }
 }
 
-.user-details h3 {
-  margin: 0;
-  font-size: 22px;
-  font-weight: 700;
+.user-details {
+  min-width: 0;
+
+  h3 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+  }
 }
 
 .location,
@@ -58,148 +67,128 @@
   gap: 6px;
   margin-top: 6px;
   font-size: 14px;
+  color: rgba(255, 255, 255, 0.92);
 }
 
-.rating ion-icon {
-  color: #ffd54f;
+.rating {
+  width: fit-content;
+  padding: 3px 10px;
+  border-radius: var(--cp-r-chip);
+  background: rgba(255, 255, 255, 0.2);
+  font-weight: 700;
+
+  ion-icon { color: #ffe08a; }
 }
 
-.stats-container {
-  display: flex;
-  justify-content: space-around;
-  padding: 20px 16px;
-  margin-top: -20px;
-}
-
-.stat-card {
-  margin-top: 2vh;
-  background: white;
-  width: 35%;
-  border-radius: 18px;
-  text-align: center;
-  padding: 18px 10px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-
-  h3 {
-    margin: 0;
-    font-size: 20px;
-    font-weight: bold;
-    color: #1e1e1e;
-  }
-
-  p {
-    margin-top: 6px;
-    color: #777;
-    font-size: 14px;
-  }
-}
-
-// ── Menu ──────────────────────────────────────────────────
+// ─── Menu: cada item é um cartão ─────────────────────────────────────────────
 .menu-list {
-  padding: 10px 16px 8px;
+  padding: 20px 16px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .menu-item {
-  background: transparent;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 14px 6px;
-  border-bottom: 1px solid #ececec;
+  padding: 12px 14px;
+  background: var(--cp-card);
+  border: 1px solid var(--cp-borda);
+  border-radius: var(--cp-r-card);
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.2s ease;
 
   &:active {
-    background: rgba(0, 0, 0, 0.03);
+    transform: scale(0.98);
+    border-color: var(--cp-laranja);
   }
 }
 
 .menu-left {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
 
   span {
-    font-size: 17px;
-    color: #1e1e1e;
-    font-weight: 500;
+    font-size: 16px;
+    color: var(--cp-tinta);
+    font-weight: 600;
   }
 }
 
-// Ícones coloridos: fundo em degradê + ícone branco
 .menu-icon {
   width: 44px;
   height: 44px;
-  border-radius: 14px;
+  border-radius: var(--cp-r-btn);
   display: flex;
   align-items: center;
   justify-content: center;
 
-  ion-icon {
-    font-size: 22px;
-    color: #913f08;
-  }
+  ion-icon { font-size: 22px; }
 
-  &.icon-laranja { background: linear-gradient(135deg, #fcede3, #fcede3); }
-  &.icon-azul    { background: linear-gradient(135deg, #fcede3, #fcede3); }
-  &.icon-verde   { background: linear-gradient(135deg, #fcede3, #fcede3); }
-  &.icon-roxo    { background: linear-gradient(135deg, #fcede3, #fcede3); }
-  &.icon-amarelo { background: linear-gradient(135deg, #fcede3, #fcede3); }
-  &.icon-cinza   { background: linear-gradient(135deg, #fcede3, #fcede3); }
+  &.icon-laranja { background: var(--cp-laranja-suave);  ion-icon { color: var(--cp-laranja); } }
+  &.icon-azul    { background: var(--cp-laranja-suave);  ion-icon { color: var(--cp-laranja); } }
+  &.icon-verde   { background: var(--cp-laranja-suave);  ion-icon { color: var(--cp-laranja); } }
+  &.icon-roxo    { background: var(--cp-laranja-suave);  ion-icon { color: var(--cp-laranja); } }
+  &.icon-amarelo { background: var(--cp-laranja-suave);  ion-icon { color: var(--cp-laranja); } }
+  &.icon-cinza   { background: var(--cp-laranja-suave);  ion-icon { color: var(--cp-laranja); } }
 }
 
-// Só a setinha da direita (antes o seletor pegava também o ícone dentro do quadradinho
-// e deixava ele cinza/pequeno)
 .menu-item > ion-icon:last-child {
-  color: #999;
+  color: var(--cp-texto-3);
   font-size: 20px;
 }
 
-// ── Sair da conta ─────────────────────────────────────────
+.contador {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: var(--cp-r-chip);
+  background: var(--cp-laranja);
+  color: #fff !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// ─── Sair da conta ───────────────────────────────────────────────────────────
 .logout-wrapper {
-  padding: 14px 6px;
+  margin-top: 6px;
 }
 
 .logout-item {
   display: flex;
   align-items: center;
-
+  gap: 14px;
+  padding: 12px 14px;
+  background: var(--cp-card);
+  border: 1px solid var(--cp-laranja-borda);
+  border-radius: var(--cp-r-card);
+  cursor: pointer;
 
   span {
-    font-size: 17px;
-    font-weight: 700;
-    color: #ef4444;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--cp-laranja-escuro);
   }
 
-  &:active {
-    background: #ffe3e0;
-  }
+  &:active { background: var(--cp-laranja-suave); }
 }
 
 .logout-icon {
   width: 44px;
   height: 44px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #fbe8e6, #fbe8e6);
+  border-radius: var(--cp-r-btn);
+  background: var(--cp-laranja-suave);
   display: flex;
   align-items: center;
   justify-content: center;
 
   ion-icon {
     font-size: 22px;
-    color: #ff0000;
+    color: var(--cp-laranja);
   }
-}
-
-.contador {
-  margin-left: 8px;
-  min-width: 22px;
-  height: 22px;
-  padding: 0 7px;
-  border-radius: 999px;
-  background: #ef4444;
-  color: #fff;
-  font-size: 12px;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
 }

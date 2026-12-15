@@ -1,12 +1,12 @@
 .config-content {
-  --background: #f5f5f5;
+  --background: #f7f7f8;
 }
 
 .config-header {
-  background: #ff6b00;
+  background: #e8632a;
   padding: 50px 16px 24px;
-  border-bottom-left-radius: 30px;
-  border-bottom-right-radius: 30px;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
   color: white;
   display: flex;
   align-items: center;
@@ -45,7 +45,7 @@
 
 .menu-list {
   background: white;
-  border-radius: 18px;
+  border-radius: 12px;
   padding: 4px 12px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
 }
@@ -75,7 +75,7 @@
 .menu-icon {
   width: 42px;
   height: 42px;
-  border-radius: 14px;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -93,14 +93,14 @@
 // ── Estado "perigo" (sair / excluir) ──────────────────────
 .menu-item.danger {
   .menu-icon {
-    background: #ffe5e0;
+    background: #fff1ea;
 
     ion-icon {
-      color: #ff3b30;
+      color: #cf531d;
     }
   }
 
   .menu-left span {
-    color: #ff3b30;
+    color: #cf531d;
   }
 }

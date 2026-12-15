@@ -1,107 +1,161 @@
 .busca-content {
-  --background: #f5f5f5;
+  --background: var(--cp-fundo);
+  --padding-bottom: 24px;
 }
 
 .page-container {
-  padding: 24px 20px 100px;
+  padding: 56px 20px 24px;
 }
 
 h2 {
+  margin: 0 0 18px;
   font-size: 30px;
   font-weight: 700;
-  color: #1e1e1e;
-  margin-bottom: 24px;
+  color: var(--cp-tinta);
 }
 
+// ─── Campo de busca ──────────────────────────────────────────────────────────
 .search-box {
   height: 56px;
-  background: white;
-  border-radius: 18px;
+  padding: 0 20px;
+  margin-bottom: 14px;
   display: flex;
   align-items: center;
-  padding: 0 18px;
-  margin-bottom: 18px;
-  box-shadow: 0 2px 10px rgba(0,0,0,.04);
+  gap: 12px;
+  background: var(--cp-card);
+  border: 1.5px solid var(--cp-borda);
+  border-radius: var(--cp-r-chip);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:focus-within {
+    border-color: var(--cp-laranja);
+    box-shadow: 0 0 0 4px rgba(232, 99, 42, 0.14);
+  }
 
   ion-icon {
-    color: #7b8190;
+    color: var(--cp-laranja);
     font-size: 22px;
   }
 
   input {
     flex: 1;
-    margin-left: 12px;
+    min-width: 0;
     border: none;
     background: transparent;
     outline: none;
-    font-size: 15px;
+    font-size: 14px;
+    text-overflow: ellipsis;
+    font-family: inherit;
+    color: var(--cp-tinta);
+
+    &::placeholder { color: var(--cp-texto-3); }
   }
 }
 
+// ─── Filtros ─────────────────────────────────────────────────────────────────
 .filters {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   overflow-x: auto;
-  margin-bottom: 20px;
+  margin: 0 -20px 16px;
+  padding: 2px 20px;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar { display: none; }
 
   button {
-    border: none;
-    border-radius: 999px;
-    padding: 10px 18px;
     flex-shrink: 0;
-    background: #ececec;
-    color: #666;
+    border: 1.5px solid var(--cp-borda);
+    border-radius: var(--cp-r-chip);
+    padding: 9px 16px;
+    background: var(--cp-card);
+    color: var(--cp-texto-2);
     white-space: nowrap;
+    font-size: 14px;
     font-weight: 500;
   }
 
   .active {
-    background: #ff6b00;
-    color: white;
+    background: var(--cp-laranja);
+    border-color: var(--cp-laranja);
+    color: #fff;
+  }
+}
+
+.origem-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+  color: var(--cp-texto-2);
+  font-size: 13px;
+
+  ion-icon { color: var(--cp-laranja); }
+
+  button {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border: none;
+    background: var(--cp-laranja-suave);
+    color: var(--cp-laranja-escuro);
+    border-radius: var(--cp-r-chip);
+    padding: 8px 14px;
+    font-weight: 700;
+    font-size: 12px;
   }
 }
 
 .results-count {
-  color: #888;
-  font-size: 14px;
-  margin-bottom: 16px;
+  margin: 0 0 14px;
+  color: var(--cp-texto-3);
+  font-size: 13px;
+  font-weight: 600;
 }
 
+// ─── Cards ───────────────────────────────────────────────────────────────────
 .professional-card {
-  background: white;
-  border-radius: 24px;
+  background: var(--cp-card);
+  border: 1px solid var(--cp-borda);
+  border-radius: var(--cp-r-card);
   padding: 16px;
-  margin-bottom: 14px;
-
+  margin-bottom: 12px;
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.2s ease;
 
-  box-shadow: 0 2px 10px rgba(0,0,0,.04);
+  &:active {
+    transform: scale(0.98);
+    border-color: var(--cp-laranja);
+  }
 }
 
 .professional-left {
   display: flex;
-  gap: 12px;
+  gap: 14px;
   flex: 1;
+  min-width: 0;
 }
 
 .avatar {
-  width: 54px;
-  height: 54px;
-  min-width: 54px;
-
-  background: #fff1e8;
-  color: #ff6b00;
-
-  border-radius: 14px;
-
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  border-radius: var(--cp-r-btn);
+  background: var(--cp-laranja-suave);
+  color: var(--cp-laranja);
   display: flex;
   align-items: center;
   justify-content: center;
+  font-family: var(--cp-fonte-titulo);
+  font-weight: 700;
+  font-size: 18px;
   overflow: hidden;
-
-  font-weight: bold;
 
   img {
     width: 100%;
@@ -112,163 +166,114 @@ h2 {
 
 .professional-info {
   flex: 1;
+  min-width: 0;
 }
 
 .name-row {
-    color: #1e1e1e;
   display: flex;
   align-items: center;
   gap: 6px;
+  color: var(--cp-tinta);
 
   h4 {
     margin: 0;
-    font-size: 18px;
-     font-weight: 550;
+    font-size: 17px;
+    font-weight: 700;
   }
 }
 
 .service-name {
-  margin: 3px 0;
-  color: #ff6b00;
-  font-weight: 400;
-}
-
-.service-description {
-  margin: 0;
-  color: #777;
-  font-size: 13px;
-}
-
-.rating {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-
-  margin-top: 8px;
-
-  ion-icon {
-    color: #ffc107;
-  }
-}
-
-.professional-right {
-  text-align: right;
-
-  small {
-    display: block;
-    color: #777;
-    margin-top: 4px;
-  }
-}
-
-.price {
-  display: block;
-  color: #ff6b00;
-  font-size: 22px;
+  margin: 3px 0 0;
+  color: var(--cp-laranja-escuro);
+  font-size: 14px;
   font-weight: 700;
 }
 
-.verified {
-  display: inline-block;
-  margin-top: 8px;
-
-  background: #ffb347;
-  color: white;
-
-  padding: 4px 10px;
-
-  border-radius: 999px;
-
-  font-size: 12px;
+.service-description {
+  margin: 2px 0 0;
+  color: var(--cp-texto-2);
+  font-size: 13px;
+  line-height: 1.35;
 }
 
 .libras-badge {
   width: 22px;
   height: 22px;
-
-  background: #6c4cff;
-
-  border-radius: 6px;
-
+  background: var(--cp-violeta);
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
 
   ion-icon {
-    color: white;
-    font-size: 14px;
+    color: #fff;
+    font-size: 13px;
   }
 }
 
-.rating {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin-top: 8px;
-
-  ion-icon {
-    color: #ffc107;
-  }
-}
-
-.rating-value {
-    color: #777;
-  font-weight: 600;
-}
-
-.rating-count {
-  color: #777;
-  font-size: 13px;
-}
-
-.origem-info {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 14px;
-  color: #777;
-  font-size: 13px;
-
-  ion-icon {
-    color: #ff6b00;
-  }
-
-  button {
-    margin-left: auto;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    border: none;
-    background: #fff1e8;
-    color: #ff6b00;
-    border-radius: 999px;
-    padding: 6px 12px;
-    font-weight: 600;
-    font-size: 12px;
-  }
-}
-
-// Características com as quais o profissional trabalha
 .tags {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 8px;
+  margin-top: 10px;
 }
 
 .tag {
-  background: #ede9fe;
-  color: #6c4cff;
-  border-radius: 999px;
-  padding: 3px 10px;
+  background: var(--cp-violeta-suave);
+  color: var(--cp-violeta);
+  border-radius: var(--cp-r-chip);
+  padding: 4px 11px;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
-.professional-card {
-  cursor: pointer;
-  transition: transform 0.15s ease;
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 10px;
+  padding: 3px 9px;
+  border-radius: var(--cp-r-chip);
+  background: #fff6dc;
 
-  &:active { transform: scale(0.98); }
+  ion-icon { color: #f5a400; }
+}
+
+.rating-value {
+  color: #8a5a00;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.rating-count {
+  color: #b58a2d;
+  font-size: 12px;
+}
+
+.professional-right {
+  text-align: right;
+  flex-shrink: 0;
+
+  small {
+    display: block;
+    margin-top: 4px;
+    color: var(--cp-texto-3);
+    font-size: 13px;
+    font-weight: 500;
+  }
+}
+
+.price {
+  display: block;
+  color: var(--cp-tinta);
+  font-family: var(--cp-fonte-titulo);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.empty-state {
+  margin-top: 40px;
+  text-align: center;
+  color: var(--cp-texto-3);
+  font-size: 15px;
 }

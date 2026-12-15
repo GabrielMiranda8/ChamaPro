@@ -1,51 +1,36 @@
+// Barra de abas clara, padrão: fundo branco, linha fina no topo, aba ativa em laranja.
 ion-tab-bar {
-  --background: #f5f5f5;
-  --border: transparent;
+  --background: #ffffff;
+  --border: 1px solid var(--cp-borda);
 
-  height: 72px;
-
-  padding-top: 4px;
+  height: 62px;
   padding-bottom: env(safe-area-inset-bottom);
-
-  
-
-  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
-  border-top-left-radius: 24px;
-  border-top-right-radius: 24px;
 }
 
 ion-tab-button {
   --background: transparent;
-  --color: #7b8190;
-  --color-selected: #ff6b00;
+  --color: var(--cp-texto-3);
+  --color-selected: var(--cp-laranja);
+  --ripple-color: transparent;
 
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 500;
 
-  transition: all 0.2s ease;
+  ion-icon {
+    font-size: 22px;
+  }
+
+  ion-label {
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  &.tab-selected {
+    --color: var(--cp-laranja);
+  }
 }
 
-ion-tab-button ion-icon {
-  font-size: 22px;
-}
-
-ion-tab-button ion-label {
-  font-size: 12px;
-  font-weight: 500;
-  margin-top: 2px;
-}
-
-/* Item selecionado */
-ion-tab-button.tab-selected {
-  --color: #ff6b00;
-}
-
-/* Evita o efeito azul padrão em alguns dispositivos */
-ion-tab-button::part(native) {
-  background: transparent;
-}
-
-/* Ajuste para telas maiores */
 @media (min-width: 768px) {
   ion-tab-bar {
     max-width: 500px;

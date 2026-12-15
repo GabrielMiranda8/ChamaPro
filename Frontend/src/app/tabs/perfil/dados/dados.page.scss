@@ -1,5 +1,5 @@
 .view-content {
-  --background: #121212;
+  --background: #f7f7f8;
 }
 
 .view-wrapper {
@@ -11,9 +11,10 @@
 
 // ── Header ──────────────────────────────────────────────
 .view-header {
-  padding: 40px 20px 24px;
-  background: #1a1a1a;
-  border-bottom: 1px solid #2a2a2a;
+  padding: 48px 20px 26px;
+  background: #e8632a;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
 
   .avatar-container {
     display: flex;
@@ -25,8 +26,9 @@
   .avatar {
     width: 80px;
     height: 80px;
-    border-radius: 50%;
-    background: #1a4fd6;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.25);
+    border: 2px solid rgba(255, 255, 255, 0.6);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -41,43 +43,41 @@
     display: flex;
     align-items: center;
     gap: 4px;
-    background: rgba(214, 124, 26, 0.2);
-    color: #d67c1a;
-    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    border-radius: 10px;
     padding: 3px 10px;
     font-size: 12px;
     font-weight: 600;
 
-    ion-icon {
-      font-size: 13px;
-    }
+    ion-icon { font-size: 13px; }
   }
 
   .view-name {
     font-size: 22px;
     font-weight: 700;
-    color: #ffffff;
+    color: #fff;
     margin: 12px 0 4px;
   }
 
   .view-email {
     font-size: 14px;
-    color: #888;
+    color: rgba(255, 255, 255, 0.88);
     margin: 0;
   }
 }
 
-// ── Back button ─────────────────────────────────────────
+// ── Voltar ──────────────────────────────────────────────
 .back-button-container {
   padding-top: 8px;
 }
 
 .back-btn {
-  --color: #888;
+  --color: #e8632a;
   font-size: 14px;
 }
 
-// ── Info list ────────────────────────────────────────────
+// ── Lista de informações ─────────────────────────────────
 .info-list {
   display: flex;
   flex-direction: column;
@@ -89,69 +89,67 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  background: #1e1e1e;
-  border-radius: 14px;
-  padding: 16px;
-  border: 1px solid #2a2a2a;
+  background: #fff;
+  border: 1px solid #ebebed;
+  border-radius: 16px;
+  padding: 14px 16px;
 }
 
 .info-icon {
   width: 40px;
   height: 40px;
-  border-radius: 10px;
-  background: #2a2a2a;
+  border-radius: 12px;
+  background: #fff1ea;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 
   ion-icon {
-    font-size: 18px;
-    color: #aaa;
+    font-size: 19px;
+    color: #e8632a;
   }
 }
 
 .info-content {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 
   .info-label {
-    font-size: 11px;
-    color: #666;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    font-size: 12px;
+    color: #9a9fa6;
     margin-bottom: 2px;
   }
 
   .info-value {
     font-size: 15px;
-    color: #e0e0e0;
+    color: #1a1a1a;
     font-weight: 500;
   }
 }
 
-// ── Edit button ──────────────────────────────────────────
+// ── Botão editar ─────────────────────────────────────────
 .edit-container {
   padding: 24px 16px 0;
 
   .edit-btn {
-    --background: #1a4fd6;
-    --border-radius: 14px;
+    --background: #e8632a;
+    --border-radius: 12px;
     --color: #fff;
     font-weight: 600;
-    height: 52px;
+    height: 50px;
   }
 }
 
-// ── Logout ───────────────────────────────────────────────
+// ── Sair ─────────────────────────────────────────────────
 .logout-container {
   display: flex;
   justify-content: center;
-  padding-top: 32px;
+  padding-top: 24px;
 
   .logout-btn {
-    color: #ff0000;
+    --color: #cf531d;
     font-size: 14px;
-    --color: #ff0000;
   }
 }
