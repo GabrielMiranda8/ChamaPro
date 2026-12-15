@@ -33,6 +33,8 @@ public class PedidoResponseDTO {
     private LocalDate dataAgendadaFinal;
     private LocalTime horaInicioAgendada;
     private LocalTime horaFimAgendada;
+    private String descricao;
+    private String urgencia;
 
     public PedidoResponseDTO(Pedido pedido) {
         this.id = pedido.getId();
@@ -47,6 +49,8 @@ public class PedidoResponseDTO {
         this.status = pedido.getStatus();
         this.dataSugerida = pedido.getDataSugerida();
         this.horaSugerida = pedido.getHoraSugerida();
+        this.descricao = pedido.getDescricao();
+        this.urgencia = pedido.getUrgencia() != null ? pedido.getUrgencia() : "baixa";
 
         if (pedido.getCompromisso() != null && pedido.getCompromisso().isAtivo()) {
             this.dataAgendadaInicial = pedido.getCompromisso().getDataInicio();

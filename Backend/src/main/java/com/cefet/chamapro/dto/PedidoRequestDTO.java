@@ -39,5 +39,8 @@ public class PedidoRequestDTO {
 
     private String descricao;
 
+    // "baixa", "media" ou "alta" (opcional - se vier vazio, vira "baixa")
+    private String urgencia;
+
 
 }
