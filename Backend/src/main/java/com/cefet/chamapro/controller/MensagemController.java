@@ -35,6 +35,13 @@ public class MensagemController {
         return ResponseEntity.ok(mensagemService.listarPorPedido(idPedido, idUsuarioLogado));
     }
 
+    @GetMapping("/nao-lidas")
+    @Operation(summary = "Listar mensagens não lidas do usuário logado")
+    public ResponseEntity<List<MensagemResponseDTO>> listarNaoLidas() {
+        String idUsuarioLogado = tokenUsuarioResolver.idDoUsuarioAutenticado();
+        return ResponseEntity.ok(mensagemService.listarNaoLidas(idUsuarioLogado));
+    }
+
     @PatchMapping("/pedido/{idPedido}/marcar-lidas")
     @Operation(summary = "Marcar mensagens de um pedido como lidas")
     public ResponseEntity<Void> marcarComoLidas(@PathVariable String idPedido) {
