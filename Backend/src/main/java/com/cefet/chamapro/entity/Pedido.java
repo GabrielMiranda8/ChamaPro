@@ -63,6 +63,10 @@ public class Pedido {
     @Column(length = 500, nullable = true)
     private String descricao;
 
+    // "baixa", "media" ou "alta". Nullable para não quebrar pedidos antigos.
+    @Column(length = 10, nullable = true)
+    private String urgencia;
+
     @Column(nullable = true)
     private LocalDate dataSugerida;
 
