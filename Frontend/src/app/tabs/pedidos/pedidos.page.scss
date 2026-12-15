@@ -17,9 +17,9 @@ h1 {
 .pedido-card {
   background: #fff;
 
-  border-radius: 22px;
+  border-radius: 26px;
 
-  padding: 18px;
+  padding: 20px;
 
   margin-bottom: 18px;
 
@@ -122,44 +122,50 @@ h1 {
 // alinhado à esquerda, sem borda, largura total.
 .cancelar {
   width: 100%;
-  text-align: left;
-  margin-top: 22px;
+  text-align: center;
+  margin-top: 16px;
 
   border: none;
-  background: transparent;
+  border-radius: 999px;
+  padding: 13px;
 
+  background: #fef2f2;
   color: #ef4444;
 
-  font-size: 16px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 600;
 }
 
 .avancar {
   width: 100%;
-  text-align: left;
-  margin-top: 22px;
+  text-align: center;
+  margin-top: 16px;
 
   border: none;
-  background: transparent;
+  border-radius: 999px;
+  padding: 13px;
 
+  background: #fff1e8;
   color: #f97316;
 
-  font-size: 16px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 600;
 }
 
 .avaliar {
   width: 100%;
-  text-align: left;
-  margin-top: 22px;
+  text-align: center;
+  margin-top: 16px;
 
   border: none;
-  background: transparent;
+  border-radius: 999px;
+  padding: 13px;
 
+  background: #f0fdf4;
   color: #16a34a;
 
-  font-size: 16px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 600;
 }
 
 .chat {
@@ -171,9 +177,9 @@ h1 {
   margin-top: 22px;
 
   border: none;
-  border-radius: 12px;
+  border-radius: 999px;
 
-  padding: 12px;
+  padding: 13px;
 
   background: #fff1e8;
   color: #E8632A;
@@ -197,7 +203,7 @@ h1 {
   flex: 1;
 
   border: none;
-  border-radius: 12px;
+  border-radius: 999px;
 
   padding: 12px;
 
@@ -264,4 +270,69 @@ h1 {
 
 .filtro-ordenacao button ion-icon {
   font-size: 15px;
+}
+
+// ─── Urgência + descrição expansível ───────────────────────────────────────────
+.extras {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.urgencia {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+
+  ion-icon { font-size: 14px; }
+}
+
+.urgencia-baixa { background: #e0f2fe; color: #0284c7; }
+.urgencia-media { background: #fef3c7; color: #d97706; }
+.urgencia-alta  { background: #fee2e2; color: #dc2626; }
+
+.seta {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #f3f4f6;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease, background 0.2s ease;
+
+  ion-icon { font-size: 18px; }
+
+  &.aberta {
+    transform: rotate(180deg);
+    background: #fff1e8;
+    color: #ff6b00;
+  }
+}
+
+.descricao {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #f9fafb;
+
+  strong {
+    font-size: 13px;
+    color: #374151;
+  }
+
+  p {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: #6b7280;
+    line-height: 1.4;
+    white-space: pre-wrap;
+  }
 }

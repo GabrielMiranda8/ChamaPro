@@ -19,7 +19,9 @@ import {
   banOutline,
   arrowUpOutline,
   arrowDownOutline,
-  chatbubbleEllipsesOutline
+  chatbubbleEllipsesOutline,
+  chevronDownOutline,
+  flashOutline
 } from 'ionicons/icons';
 
 import { PedidoModel } from 'src/app/model/pedido.model';
@@ -48,6 +50,9 @@ export class PedidosPage implements OnInit {
   tipoUsuario = '';
   campoOrdenacao = 'data';
   direcaoOrdenacao = 'desc'; // 'asc' ou 'desc'
+
+  // ids dos pedidos com a descrição aberta (setinha do card)
+  expandidos = new Set<string>();
   constructor(
     private pedidoService: PedidoService,
     private tokenService: TokenService,
@@ -64,7 +69,9 @@ export class PedidosPage implements OnInit {
       'ban-outline': banOutline,
       'arrow-up-outline': arrowUpOutline,
       'arrow-down-outline': arrowDownOutline,
-      'chatbubble-ellipses-outline': chatbubbleEllipsesOutline
+      'chatbubble-ellipses-outline': chatbubbleEllipsesOutline,
+      'chevron-down-outline': chevronDownOutline,
+      'flash-outline': flashOutline
     });
     this.dadosUsuario = new UsuarioModel();
   }
@@ -150,8 +157,8 @@ export class PedidosPage implements OnInit {
     let valorProximo: number;
 
     if (this.campoOrdenacao === 'data') {
-      valorAtual = new Date(atual.data).getTime();
-      valorProximo = new Date(proximo.data).getTime();
+      valorAtual = this.obterTempoPedido(atual);
+      valorProximo = this.obterTempoPedido(proximo);
     } else if (this.campoOrdenacao === 'preco') {
       valorAtual = atual.preco;
       valorProximo = proximo.preco;
@@ -159,8 +166,8 @@ export class PedidosPage implements OnInit {
       valorAtual = this.obterPesoStatus(atual.status);
       valorProximo = this.obterPesoStatus(proximo.status);
     } else if (this.campoOrdenacao === 'urgencia') {
-      valorAtual = this.obterPesoUrgencia(atual.status);
-      valorProximo = this.obterPesoUrgencia(proximo.status);
+      valorAtual = this.obterPesoUrgencia(atual.urgencia);
+      valorProximo = this.obterPesoUrgencia(proximo.urgencia);
     } else {
       valorAtual = 0;
       valorProximo = 0;
@@ -185,16 +192,43 @@ export class PedidosPage implements OnInit {
     return 0;
   }
 
-  // Assumindo urgência = quão "pendente de ação" o pedido está.
-  // Se você tiver um campo real de urgência, troca essa função pra ler ele direto.
-  private obterPesoUrgencia(status: string): number {
-    if (status === 'PENDENTE') return 4;
-    if (status === 'ACEITO') return 3;
-    if (status === 'EM_ANDAMENTO') return 2;
-    if (status === 'FINALIZADO') return 1;
-    if (status === 'RECUSADO') return 0;
-    if (status === 'CANCELADO') return 0;
-    return 0;
+  // Urgência escolhida pelo cliente na hora de pedir: alta > média > baixa
+  private obterPesoUrgencia(urgencia: string): number {
+    if (urgencia === 'alta') return 3;
+    if (urgencia === 'media') return 2;
+    return 1; // 'baixa' ou pedido antigo sem urgência
+  }
+
+  // O backend manda dataSugerida ("2026-12-20") e horaSugerida ("14:30:00"),
+  // não existe um campo "data". Se o profissional já agendou, vale o agendamento.
+  private obterTempoPedido(pedido: PedidoModel): number {
+    const dia = pedido.dataAgendadaInicial || pedido.dataSugerida;
+    const hora = pedido.horaInicioAgendada || pedido.horaSugerida || '00:00:00';
+    if (!dia) {
+      return 0;
+    }
+    const tempo = new Date(`${dia}T${hora}`).getTime();
+    return isNaN(tempo) ? 0 : tempo;
+  }
+
+  // Data/hora mostrada no card
+  obterDataExibicao(pedido: PedidoModel): Date | null {
+    const tempo = this.obterTempoPedido(pedido);
+    return tempo === 0 ? null : new Date(tempo);
+  }
+
+  obterLabelUrgencia(urgencia: string): string {
+    if (urgencia === 'alta') return 'Urgente';
+    if (urgencia === 'media') return 'Média';
+    return 'Baixa';
+  }
+
+  alternarDescricao(pedido: PedidoModel): void {
+    if (this.expandidos.has(pedido.id)) {
+      this.expandidos.delete(pedido.id);
+    } else {
+      this.expandidos.add(pedido.id);
+    }
   }
 
   obterClasseStatus(status: string): string {

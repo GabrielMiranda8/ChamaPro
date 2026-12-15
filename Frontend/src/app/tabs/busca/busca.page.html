@@ -6,20 +6,18 @@
     <!-- BUSCA -->
     <div class="search-box">
       <ion-icon name="search-outline"></ion-icon>
-      <input type="text" placeholder="Buscar profissional ou serviço..." [(ngModel)]="textoBusca"
+      <input type="text" placeholder="Buscar profissional, serviço ou característica..." [(ngModel)]="textoBusca"
         (input)="filtrarResultados()" />
     </div>
 
-    <!-- FILTROS -->
+    <!-- FILTROS: um botão para cada característica cadastrada (ex: Libras) -->
     <div class="filters">
       <button [class.active]="filtroSelecionado === 'todos'" (click)="selecionarFiltro('todos')">
         Todos
       </button>
-      <button [class.active]="filtroSelecionado === 'libras'" (click)="selecionarFiltro('libras')">
-        Libras
-      </button>
-      <button [class.active]="filtroSelecionado === 'verificado'" (click)="selecionarFiltro('verificado')">
-        Verificado
+      <button *ngFor="let c of caracteristicas" [class.active]="filtroSelecionado === c.id"
+        (click)="selecionarFiltro(c.id)">
+        {{ rotulo(c) }}
       </button>
       <button [class.active]="filtroSelecionado === 'avaliacao'" (click)="selecionarFiltro('avaliacao')">
         Melhor avaliados
@@ -54,13 +52,18 @@
 
           <div class="name-row">
             <h4>{{ item.profissional.nome || 'Usuário' }}</h4>
-            <div *ngIf="possuiCaracteristica(item.profissional, 'LIBRAS')" class="libras-badge">
+            <div *ngIf="atendeLibras(item)" class="libras-badge">
               <ion-icon name="hand-left-outline"></ion-icon>
             </div>
           </div>
 
           <p class="service-name">{{ item.servico.nome }}</p>
           <p class="service-description">{{ item.servico.descricao }}</p>
+
+          <!-- Características com as quais o profissional trabalha -->
+          <div class="tags" *ngIf="item.caracteristicasLida.length > 0">
+            <span class="tag" *ngFor="let c of item.caracteristicasLida">{{ rotulo(c) }}</span>
+          </div>
 
           <div class="rating">
             <ion-icon name="star"></ion-icon>
@@ -78,9 +81,6 @@
         <small *ngIf="item.distanciaKm !== null">
           {{ formatarDistancia(item.distanciaKm) }}
         </small>
-        <span *ngIf="possuiCaracteristica(item.profissional, 'VERIFICADO')" class="verified">
-          Verificado
-        </span>
 
       </div>
     </div>

@@ -18,6 +18,9 @@ export class PedidoModel {
     dataAgendada: string;        
     horaInicioAgendada: string;  
     horaFimAgendada: string;
+    dataAgendadaInicial: string;
+    urgencia: string;            // 'baixa' | 'media' | 'alta'
+    descricao: string;
 
     constructor(){
         this.id = "";
@@ -36,5 +39,8 @@ export class PedidoModel {
         this.dataAgendada = "";        
         this.horaInicioAgendada = "";  
         this.horaFimAgendada = "";
+        this.dataAgendadaInicial = "";
+        this.urgencia = "baixa";
+        this.descricao = "";
     }
 }

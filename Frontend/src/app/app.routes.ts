@@ -56,6 +56,10 @@ export const routes: Routes = [
             loadComponent: () => import('./tabs/perfil/configuracoes/configuracoes.page').then(m => m.ConfiguracoesPage)
           },
           {
+            path: 'notificacoes',
+            loadComponent: () => import('./tabs/perfil/notificacoes/notificacoes.page').then(m => m.NotificacoesPage)
+          },
+          {
             path: 'agenda',
             loadComponent: () => import('./tabs/perfil/agenda/agenda.page').then(m => m.AgendaPage)
           },

@@ -45,12 +45,30 @@
 
       <div class="bottom">
         <span class="data">
-          {{ pedido.data | date:'dd MMM, HH:mm' }}
+          {{ obterDataExibicao(pedido) ? (obterDataExibicao(pedido) | date:'dd MMM, HH:mm') : 'Sem data' }}
         </span>
         <div class="status" [ngClass]="obterClasseStatus(pedido.status)">
           <ion-icon [name]="obterIconeStatus(pedido.status)"></ion-icon>
           <span>{{ obterLabelStatus(pedido.status) }}</span>
         </div>
+      </div>
+
+      <!-- Urgência escolhida pelo cliente + setinha para ver a descrição -->
+      <div class="extras">
+        <span class="urgencia" [ngClass]="'urgencia-' + (pedido.urgencia || 'baixa')">
+          <ion-icon name="flash-outline"></ion-icon>
+          Urgência: {{ obterLabelUrgencia(pedido.urgencia) }}
+        </span>
+
+        <button class="seta" [class.aberta]="expandidos.has(pedido.id)" (click)="alternarDescricao(pedido)"
+          aria-label="Mostrar descrição">
+          <ion-icon name="chevron-down-outline"></ion-icon>
+        </button>
+      </div>
+
+      <div class="descricao" *ngIf="expandidos.has(pedido.id)">
+        <strong>Descrição</strong>
+        <p>{{ pedido.descricao || 'Nenhuma descrição informada.' }}</p>
       </div>
 
       <!-- Chat: disponível assim que o pedido é aceito -->

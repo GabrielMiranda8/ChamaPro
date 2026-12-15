@@ -1,15 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar, IonIcon } from '@ionic/angular/standalone';
+import { IonContent, IonHeader, IonTitle, IonToolbar, IonIcon, ModalController } from '@ionic/angular/standalone';
 import { RouterModule, Router } from '@angular/router';
 import { addIcons } from 'ionicons';
 import {
   searchOutline,
   locationOutline,
-  bulbOutline,
-  businessOutline,
-  sunnyOutline,
+  navigateOutline,
   handLeftOutline,
   star
 } from 'ionicons/icons';
@@ -18,20 +16,11 @@ import { UsuarioModel } from 'src/app/model/usuario.model';
 import { TokenService } from 'src/app/services/token.service';
 import { UsuarioService } from 'src/app/services/usuario.service';
 import { EnderecoModel } from 'src/app/model/endereco.model';
-import { ProfissionalServicoModel } from 'src/app/model/profissional-servico.model';
-import { ServicoModel } from 'src/app/model/servico.model';
 import { LocalizacaoService, PosicaoModel } from 'src/app/services/localizacao.service';
-import { forkJoin } from 'rxjs';
 import { EnderecoService } from 'src/app/services/endereco.service';
-import { ProfissionalServicoService } from 'src/app/services/profissional-servico.service';
-import { ServicoService } from 'src/app/services/servico.service';
-
-interface ResultadoBusca {
-  ps: ProfissionalServicoModel;
-  profissional: UsuarioModel;
-  servico: ServicoModel;
-  distanciaKm: number | null;   // null = profissional sem coordenadas
-}
+import { ProfissionalBuscaService, ResultadoBusca } from 'src/app/services/profissional-busca.service';
+import { ProfissionalPopupComponent } from 'src/app/components/profissional-popup/profissional-popup.component';
+import { ehAudicao } from 'src/app/utils/acessibilidade.util';
 
 @Component({
   selector: 'app-inicio',
@@ -55,16 +44,14 @@ export class InicioPage implements OnInit {
   buscandoGps = false;
 
   constructor(private router: Router, private tokenService: TokenService, private usuarioService: UsuarioService,
-    private servicoService: ServicoService,
-    private profissionalServicoService: ProfissionalServicoService,
+    private buscaService: ProfissionalBuscaService,
     private localizacaoService: LocalizacaoService,
+    private modalCtrl: ModalController,
     private enderecoService: EnderecoService,) {
     addIcons({
       searchOutline,
       locationOutline,
-      bulbOutline,
-      businessOutline,
-      sunnyOutline,
+      navigateOutline,
       handLeftOutline,
       star
     });
@@ -86,50 +73,12 @@ export class InicioPage implements OnInit {
   carregarResultados(): void {
     this.carregando = true;
 
-    forkJoin({
-      profissionalServicos: this.profissionalServicoService.listar(),
-      usuarios: this.usuarioService.listar(),
-      servicos: this.servicoService.listar(),
-      enderecos: this.enderecoService.listar(),
-    }).subscribe({
-      next: async ({ profissionalServicos, usuarios, servicos, enderecos }) => {
-        this.enderecos = enderecos;
-
-        const usuarioLogado = this.usuarioService.getUsuarioLogado();
-        const lista: ResultadoBusca[] = [];
-
-        // Monta a lista com TODOS os profissionais (removemos o contador)
-        for (const ps of profissionalServicos) {
-          let profissional: UsuarioModel | null = null;
-          for (const u of usuarios) {
-            if (u.id === ps.idProfissional) {
-              profissional = u;
-              break;
-            }
-          }
-
-          let servico: ServicoModel | null = null;
-          for (const s of servicos) {
-            if (s.id === ps.idServico) {
-              servico = s;
-              break;
-            }
-          }
-
-          if (profissional === null || servico === null) {
-            continue;
-          }
-
-          if (profissional.id === usuarioLogado.id) {
-            continue;
-          }
-          
-          lista.push({ ps, profissional, servico, distanciaKm: null });
-        }
-
-        this.resultados = lista;
+    this.buscaService.carregar().subscribe({
+      next: async (dados) => {
+        this.enderecos = dados.enderecos;
+        this.resultados = dados.resultados;
         this.carregando = false;
-        
+
         // Vai calcular a distância, ordenar e cortar para os 3 mais próximos
         await this.definirPosicaoReferencia(false);
       },
@@ -168,25 +117,37 @@ export class InicioPage implements OnInit {
     this.resultados = this.resultados.slice(0, 3);
   }
 
-  // Adicione este helper que faltava no inicio.page.ts
-  possuiCaracteristica(usuario: UsuarioModel, nome: string): boolean {
-    return usuario.caracteristicas?.some(
-      (c) => c.nome.toUpperCase() === nome.toUpperCase(),
-    ) ?? false;
+  // Esse profissional trabalha com Libras (característica de audição)?
+  atendeLibras(item: ResultadoBusca): boolean {
+    for (const c of item.caracteristicasLida) {
+      if (ehAudicao(c.nome)) {
+        return true;
+      }
+    }
+    return false;
   }
 
-  abrirProfissional(profissional: any) {
-    console.log(profissional);
-    // futuramente:
-    // this.router.navigate(['/view', profissional.id]);
+  // Abre o mesmo popup da tela de busca (perfil resumido + botão Contratar)
+  async abrirProfissional(item: ResultadoBusca): Promise<void> {
+    const modal = await this.modalCtrl.create({
+      component: ProfissionalPopupComponent,
+      componentProps: {
+        profissional: item.profissional,
+        profissionalServico: item.ps,
+        servico: item.servico,
+        cliente: this.usuarioService.getUsuarioLogado(),
+      },
+      breakpoints: [0, 1],
+      initialBreakpoint: 1,
+      handle: false,
+    });
+
+    await modal.present();
   }
 
-  filtrarCategoria(categoria: string) {
-    console.log('Categoria:', categoria);
-  }
-
+  // Vai para a busca já com o filtro de Libras ligado
   buscarProfissionaisLibras() {
-    this.router.navigate(['/tabs/busca']);
+    this.router.navigate(['/tabs/busca'], { queryParams: { filtro: 'libras' } });
   }
 
   obterIniciais(nome: string): string {

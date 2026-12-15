@@ -243,3 +243,60 @@
   border-radius: 999px;
   font-size: 12px;
 }
+
+// ─── Ajustes: o bloco "Mais próximos" estava sem estilo ──────────────────────
+.libras-card {
+  cursor: pointer;
+  transition: transform 0.15s ease;
+
+  &:active { transform: scale(0.98); }
+}
+
+.professional-card {
+  cursor: pointer;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.15s ease;
+
+  &:active { transform: scale(0.98); }
+}
+
+.origem-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: -8px 0 16px;
+  color: #777;
+  font-size: 13px;
+
+  ion-icon { color: #ff6b00; }
+
+  button {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    border: none;
+    background: #fff1e8;
+    color: #ff6b00;
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-weight: 600;
+    font-size: 12px;
+  }
+}
+
+.distancia {
+  display: block;
+  margin-top: 4px;
+  color: #777;
+  font-size: 13px;
+}
+
+.empty-state {
+  text-align: center;
+  color: #888;
+  padding: 20px 0;
+}
+
+.section { padding-bottom: 24px; }

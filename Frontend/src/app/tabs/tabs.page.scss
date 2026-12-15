@@ -9,7 +9,9 @@ ion-tab-bar {
 
   
 
-  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
 }
 
 ion-tab-button {

@@ -89,6 +89,9 @@
           <ion-icon name="notifications-outline"></ion-icon>
         </div>
         <span>Notificações</span>
+        @if ((notificacaoService.total$ | async); as total) {
+          <span class="contador">{{ total }}</span>
+        }
       </div>
       <ion-icon name="chevron-forward-outline"></ion-icon>
     </div>

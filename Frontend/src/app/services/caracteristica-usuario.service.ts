@@ -23,6 +23,14 @@ export class CaracteristicaUsuarioService {
     };
   }
 
+  // Todas as características de todos os usuários (usado na busca/filtros)
+  listar(): Observable<CaracteristicaUsuarioModel[]> {
+    return this.http.get<CaracteristicaUsuarioModel[]>(
+      this.API_URL,
+      { headers: this.tokenService.gerarCabecalhoAutenticacao() },
+    ).pipe(map(res => res.map(cu => this.converterData(cu))));
+  }
+
   listarPorUsuario(idUsuario: string): Observable<CaracteristicaUsuarioModel[]> {
     return this.http.get<CaracteristicaUsuarioModel[]>(
       `${this.API_URL}/usuario/${idUsuario}`,

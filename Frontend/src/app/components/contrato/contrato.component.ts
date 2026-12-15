@@ -303,7 +303,9 @@ export class ContratoComponent implements OnInit {
     pedido.preco = this.profissionalServico.preco;
     pedido.idEndereco = idEndereco;
     pedido.dataSugerida = dataSugerida;   
-    pedido.horaSugerida = horaSugerida;  
+    pedido.horaSugerida = horaSugerida;
+    pedido.urgencia = this.pedidoForm.get('urgencia')!.value;
+    pedido.descricao = (this.pedidoForm.get('descricao')!.value || '').trim();
 
     this.pedidoService.salvar(pedido).subscribe({
       next: async (pedidoSalvo) => {

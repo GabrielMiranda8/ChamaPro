@@ -24,38 +24,6 @@
 
   </div>
 
-  <!-- CATEGORIAS -->
-  <div class="section">
-
-    <h3>Categorias</h3>
-
-    <div class="categories">
-
-      <div class="category-card" (click)="filtrarCategoria('Iluminação')">
-        <div class="category-icon">
-          <ion-icon name="bulb-outline"></ion-icon>
-        </div>
-        <span>Iluminação</span>
-      </div>
-
-      <div class="category-card" (click)="filtrarCategoria('Industrial')">
-        <div class="category-icon">
-          <ion-icon name="business-outline"></ion-icon>
-        </div>
-        <span>Industrial</span>
-      </div>
-
-      <div class="category-card" (click)="filtrarCategoria('Solar')">
-        <div class="category-icon">
-          <ion-icon name="sunny-outline"></ion-icon>
-        </div>
-        <span>Solar</span>
-      </div>
-
-    </div>
-
-  </div>
-
   <!-- LIBRAS -->
   <div class="libras-card" (click)="buscarProfissionaisLibras()">
 
@@ -101,7 +69,7 @@
           <div class="name-row">
             <h4>{{ item.profissional.nome }}</h4>
 
-            <div class="libras-badge" *ngIf="possuiCaracteristica(item.profissional, 'LIBRAS')">
+            <div class="libras-badge" *ngIf="atendeLibras(item)">
               <ion-icon name="hand-left-outline"></ion-icon>
             </div>
           </div>
@@ -125,23 +93,16 @@
         </span>
         
         <!-- Mostra a distância em tela se houver -->
-        <small *ngIf="item.distanciaKm !== null" style="color: #777; font-size: 13px; display: block; margin-top: 4px;">
+        <small class="distancia" *ngIf="item.distanciaKm !== null">
           {{ formatarDistancia(item.distanciaKm) }}
         </small>
-
-        <span
-          class="verified"
-          *ngIf="possuiCaracteristica(item.profissional, 'VERIFICADO')"
-        >
-          Verificado
-        </span>
 
       </div>
 
     </div>
 
     <!-- Estado vazio caso não encontre ninguém -->
-    <div class="empty-state" *ngIf="resultados.length === 0 && !carregando" style="text-align: center; color: #888; padding: 20px 0;">
+    <div class="empty-state" *ngIf="resultados.length === 0 && !carregando">
       <p>Nenhum profissional encontrado.</p>
     </div>
 

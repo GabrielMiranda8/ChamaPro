@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { AlertController, NavController } from '@ionic/angular';
 import { IonContent, IonIcon } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
@@ -10,6 +10,7 @@ import {
   star, accessibilityOutline, logOutOutline,
 } from 'ionicons/icons';
 
+import { NotificacaoService } from 'src/app/services/notificacao.service';
 import { UsuarioService } from 'src/app/services/usuario.service';
 import { TokenService } from 'src/app/services/token.service';
 import { UsuarioModel } from 'src/app/model/usuario.model';
@@ -31,6 +32,8 @@ export class PerfilPage implements OnInit {
     private tokenService: TokenService,
     private alertController: AlertController,
     private navController: NavController,
+    private router: Router,
+    public notificacaoService: NotificacaoService,
   ) {
     addIcons({
       personOutline,
@@ -98,7 +101,7 @@ export class PerfilPage implements OnInit {
   }
 
   abrirNotificacoes(): void {
-    console.log('Notificações');
+    this.router.navigate(['/tabs/perfil/notificacoes']);
   }
 
   abrirSeguranca(): void {
