@@ -76,6 +76,14 @@ public class MensagemService {
         return mensagens.stream().map(MensagemResponseDTO::new).toList();
     }
 
+    @Transactional(readOnly = true)
+    public List<MensagemResponseDTO> listarNaoLidas(String idUsuarioLogado) {
+        return mensagemRepository.findNaoLidasDoUsuario(idUsuarioLogado)
+                .stream()
+                .map(MensagemResponseDTO::new)
+                .toList();
+    }
+
     @Transactional
     public void marcarComoLidas(String idPedido, String idUsuarioLogado) {
         List<Mensagem> naoLidas = mensagemRepository.findByPedido_IdAndLidaFalseAndRemetente_IdNot(idPedido, idUsuarioLogado);

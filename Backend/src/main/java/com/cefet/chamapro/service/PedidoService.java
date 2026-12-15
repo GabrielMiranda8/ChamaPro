@@ -136,6 +136,7 @@ public class PedidoService {
         p.setDataSugerida(dto.getDataSugerida());
         p.setHoraSugerida(dto.getHoraSugerida());
         p.setDescricao(dto.getDescricao());
+        p.setUrgencia(normalizarUrgencia(dto.getUrgencia()));
         p.setStatus(Status.PENDENTE);
 
         return new PedidoResponseDTO(pRepository.save(p));
@@ -168,8 +169,24 @@ public class PedidoService {
         p.setPreco(dto.getPreco());
         p.setEndereco(endereco);
         p.setDescricao(dto.getDescricao());
+        if (dto.getUrgencia() != null) {
+            p.setUrgencia(normalizarUrgencia(dto.getUrgencia()));
+        }
 
         return new PedidoResponseDTO(pRepository.save(p));
+    }
+
+    // Aceita só "baixa", "media" ou "alta" (sem diferenciar maiúsculas/acentos
+    // de "média"). Qualquer outra coisa vira "baixa".
+    private String normalizarUrgencia(String urgencia) {
+        if (urgencia == null) {
+            return "baixa";
+        }
+        String u = urgencia.trim().toLowerCase().replace("é", "e");
+        if (u.equals("media") || u.equals("alta")) {
+            return u;
+        }
+        return "baixa";
     }
 
     @Transactional
