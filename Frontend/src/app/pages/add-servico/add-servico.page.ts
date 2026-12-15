@@ -50,6 +50,9 @@ export class AddServicoPage implements OnInit {
   // ou só desmarcar localmente um serviço que ainda nem foi salvo.
   idsSalvos = new Set<string>();
 
+  // id do registro (profissional + serviço) de cada serviço já salvo, para poder atualizar
+  idsRegistro = new Map<string, string>();
+
   tempoCarreira = ''; // formato yyyy-mm-dd (input type="date")
 
   carregando = true;
@@ -105,6 +108,7 @@ export class AddServicoPage implements OnInit {
         const precoPorServico = new Map(meusServicos.map(ms => [ms.idServico, ms.preco]));
         this.servicosSelecionados = this.todosServicos.filter(s => precoPorServico.has(s.id));
         this.idsSalvos = new Set(precoPorServico.keys());
+        this.idsRegistro = new Map(meusServicos.map(ms => [ms.idServico, ms.id]));
         for (const servico of this.servicosSelecionados) {
           this.precos[servico.id] = precoPorServico.get(servico.id) ?? null;
         }
@@ -243,6 +247,13 @@ export class AddServicoPage implements OnInit {
       ps.idProfissional = this.usuarioId;
       ps.preco = this.precos[s.id]!;
       ps.tempoCarreira = new Date(this.tempoCarreira); // input devolve string yyyy-mm-dd; model espera Date
+
+      // Serviço que já estava salvo: atualiza (se mandar POST de novo o backend
+      // recusa com 422 "já oferece esse serviço"). Serviço novo: cria.
+      const idRegistro = this.idsRegistro.get(s.id);
+      if (idRegistro) {
+        return this.profissionalServicoService.atualizar(idRegistro, ps);
+      }
       return this.profissionalServicoService.salvar(ps);
     });
 

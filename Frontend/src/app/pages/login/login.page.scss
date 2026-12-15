@@ -1,10 +1,10 @@
 // ── Variáveis ─────────────────────────────────────────────
 $laranja: #E8632A;
-$laranja-hover: #d45520;
-$texto: #1A1A1A;
+$laranja-hover: #cf531d;
+$texto: #1a1a1a;
 $texto-sec: #666666;
-$borda: #E5E5E5;
-$fundo: #F7F5F2;
+$borda: #ebebed;
+$fundo: #f7f7f8;
 $branco: #ffffff;
 
 // ── Content ───────────────────────────────────────────────
@@ -27,7 +27,7 @@ $branco: #ffffff;
 
   .logo-ring {
     display: inline-flex;
-    border-radius: 24px;
+    border-radius: 16px;
     overflow: hidden;
     margin-bottom: 16px;
     box-shadow: 0 4px 16px rgba(232, 99, 42, 0.2);
@@ -42,7 +42,7 @@ $branco: #ffffff;
 
   .brand-name {
     font-size: 28px;
-    font-weight: 800;
+    font-weight: 700;
     color: $texto;
     margin: 0 0 6px;
     letter-spacing: -0.5px;
@@ -77,7 +77,7 @@ $branco: #ffffff;
 
 .input {
   background: $branco;
-  border-radius: 12px;
+  border-radius: 16px;
   border: 1.5px solid $borda;
   color: $texto;
   --padding-start: 16px;
@@ -115,7 +115,7 @@ $branco: #ffffff;
 .submit-btn {
   --background: #{$laranja};
   --background-activated: #{$laranja-hover};
-  --border-radius: 14px;
+  --border-radius: 12px;
   --color: #fff;
   font-weight: 700;
   font-size: 16px;
@@ -145,7 +145,7 @@ $branco: #ffffff;
 
 // ── Google ────────────────────────────────────────────────
 .google-btn {
-  --border-radius: 14px;
+  --border-radius: 12px;
   --border-color: #{$borda};
   --color: #{$texto};
   --background: #{$branco};

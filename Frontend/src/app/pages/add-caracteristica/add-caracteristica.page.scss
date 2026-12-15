@@ -1,13 +1,13 @@
 // ── Variáveis ─────────────────────────────────────────────
 $laranja: #E8632A;
-$laranja-hover: #d45520;
+$laranja-hover: #cf531d;
 $laranja-light: rgba(232, 99, 42, 0.1);
 $azul: #2A6BE8;
 $azul-light: rgba(42, 107, 232, 0.1);
 $texto: #1A1A1A;
 $texto-sec: #666666;
-$borda: #E5E5E5;
-$fundo: #F7F5F2;
+$borda: #ebebed;
+$fundo: #f7f7f8;
 $branco: #ffffff;
 
 // ── Content ───────────────────────────────────────────────
@@ -35,7 +35,7 @@ $branco: #ffffff;
 
   h1 {
     font-size: 22px;
-    font-weight: 800;
+    font-weight: 700;
     color: $texto;
     margin: 4px 0 4px;
   }
@@ -76,7 +76,7 @@ $branco: #ffffff;
   align-items: flex-start;
   gap: 14px;
   background: $laranja;
-  border-radius: 18px;
+  border-radius: 12px;
   padding: 18px;
   margin-bottom: 28px;
   box-shadow: 0 4px 16px rgba(232, 99, 42, 0.25);
@@ -160,7 +160,7 @@ $branco: #ffffff;
   align-items: center;
   gap: 6px;
   padding: 8px 16px;
-  border-radius: 100px;
+  border-radius: 12px;
   border: 1.5px solid $borda;
   background: $branco;
   color: $texto;
@@ -205,7 +205,7 @@ $branco: #ffffff;
 .continuar-btn {
   --background: #{$laranja};
   --background-activated: #{$laranja-hover};
-  --border-radius: 14px;
+  --border-radius: 12px;
   --color: #fff;
   font-weight: 700;
   font-size: 16px;

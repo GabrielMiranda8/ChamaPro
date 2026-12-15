@@ -42,6 +42,15 @@ export class ProfissionalServicoService {
     ).pipe(map(res => this.converterData(res)));
   }
 
+  // Atualiza preço/tempo de carreira de um serviço que o profissional já oferece
+  atualizar(id: string, ps: ProfissionalServicoModel): Observable<ProfissionalServicoModel> {
+    return this.http.put<ProfissionalServicoModel>(
+      `${this.API_URL}/${id}`,
+      this.paraEnvio(ps),
+      { headers: this.tokenService.gerarCabecalhoAutenticacao() }
+    ).pipe(map(res => this.converterData(res)));
+  }
+
   listar(): Observable<ProfissionalServicoModel[]> {
     return this.http.get<ProfissionalServicoModel[]>(
       this.API_URL,

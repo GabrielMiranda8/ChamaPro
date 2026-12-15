@@ -1,5 +1,5 @@
 .menu-content {
-  --background: #FCFAF8;
+  --background: #f7f7f8;
 }
 
 .menu-wrapper {
@@ -16,20 +16,20 @@
   .logo-img {
     width: 80px;
     height: 80px;
-    border-radius: 20px;
+    border-radius: 16px;
     object-fit: cover;
   }
 
   .menu-title {
     font-size: 26px;
     font-weight: 700;
-    color: #ffffff;
+    color: #1a1a1a;
     margin: 12px 0 4px;
   }
 
   .menu-subtitle {
     font-size: 14px;
-    color: #888;
+    color: #62666d;
     margin: 0;
   }
 }
@@ -48,22 +48,22 @@
   gap: 16px;
   background: #ffffff;
   border-radius: 16px;
-  box-shadow: #000000;
+  border: 1px solid #ebebed;
   padding: 18px 16px;
   cursor: pointer;
   
   transition: background 0.15s ease, transform 0.1s ease;
 
   &:active {
-    background: #2a2a2a;
+    background: #fff1ea;
     transform: scale(0.98);
   }
 
   &--danger {
-    border-color: rgba(255, 80, 80, 0.25);
+    border-color: #f7c9b3;
 
     .card-title {
-      color: #ff5252;
+      color: #cf531d;
     }
   }
 }
@@ -82,9 +82,9 @@
     color: #fff;
   }
 
-  &.card-icon--view  { background: rgb(253, 122, 0); }
-  &.card-icon--edit  { background: rgb(253, 122, 0); }
-  &.card-icon--delete { background: rgb(253, 122, 0); }
+  &.card-icon--view  { background: #e8632a; }
+  &.card-icon--edit  { background: #e8632a; }
+  &.card-icon--delete { background: #e8632a; }
 }
 
 .card-text {
@@ -95,18 +95,18 @@
   .card-title {
     font-size: 16px;
     font-weight: 600;
-    color: #f0f0f0;
+    color: #1a1a1a;
   }
 
   .card-desc {
     font-size: 12px;
-    color: #777;
+    color: #62666d;
     margin-top: 2px;
   }
 }
 
 .card-arrow {
-  color: #444;
+  color: #9a9fa6;
   font-size: 18px;
   flex-shrink: 0;
 }
@@ -118,8 +118,8 @@
   padding-top: 32px;
 
   .logout-btn {
-    color: #888;
+    color: #62666d;
     font-size: 14px;
-    --color: #888;
+    --color: #62666d;
   }
 }
