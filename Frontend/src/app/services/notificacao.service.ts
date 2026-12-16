@@ -11,6 +11,7 @@ import { PedidoModel } from '../model/pedido.model';
 import { MensagemModel } from '../model/mensagem.model';
 import { PedidoService } from './pedido.service';
 import { TokenService } from './token.service';
+import { canceladoSemResposta, finalizadoPorAtraso, pedidoEmAtraso } from '../utils/prazo.util';
 
 // Intervalo do polling. O app já usa esse mesmo modelo (HTTP polling, sem
 // infraestrutura de push) na feature de chat, então mantemos o padrão aqui.
@@ -204,11 +205,31 @@ export class NotificacaoService {
     }
 
     if (pedido.status === 'EM_ANDAMENTO') {
+      if (pedidoEmAtraso(pedido)) {
+        return {
+          ...base, id: `atraso:${pedido.id}`,
+          titulo: 'Passou do horário previsto',
+          texto: souProfissional
+            ? `${pedido.nomeServico} com ${outraParte} passou do horário previsto. Finalize o serviço quando concluir.`
+            : `${pedido.nomeServico} com ${outraParte} está levando mais tempo que o previsto.`,
+          icone: 'time-outline', cor: 'laranja', dispensavel: true, ordem: 1,
+        };
+      }
       return {
         ...base,
         titulo: 'Serviço em andamento',
         texto: `${pedido.nomeServico} com ${outraParte} está em andamento.`,
         icone: 'construct-outline', cor: 'laranja', dispensavel: true, ordem: 4,
+      };
+    }
+
+    if (finalizadoPorAtraso(pedido)) {
+      return {
+        ...base,
+        rota: ['/avaliacoes'], queryParams: { pedidoId: pedido.id },
+        titulo: 'Finalizado por atraso',
+        texto: `${pedido.nomeServico} com ${outraParte} foi finalizado: o serviço não começou até 15 minutos após o horário agendado. Você pode avaliar.`,
+        icone: 'star-outline', cor: 'laranja', dispensavel: true, ordem: 3,
       };
     }
 
@@ -230,6 +251,17 @@ export class NotificacaoService {
           ? `Você recusou o pedido de ${pedido.nomeServico} de ${outraParte}.`
           : `${outraParte} recusou seu pedido de ${pedido.nomeServico}.`,
         icone: 'close-circle-outline', cor: 'vermelho', dispensavel: true, ordem: 6,
+      };
+    }
+
+    if (canceladoSemResposta(pedido)) {
+      return {
+        ...base,
+        titulo: 'Pedido cancelado',
+        texto: souProfissional
+          ? `O pedido de ${pedido.nomeServico} de ${outraParte} foi cancelado: não foi aceito até o horário previsto.`
+          : `Seu pedido de ${pedido.nomeServico} foi cancelado: ${outraParte} não respondeu até o horário previsto.`,
+        icone: 'ban-outline', cor: 'cinza', dispensavel: true, ordem: 6,
       };
     }
 
