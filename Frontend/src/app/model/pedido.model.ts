@@ -19,6 +19,8 @@ export class PedidoModel {
     horaInicioAgendada: string;  
     horaFimAgendada: string;
     dataAgendadaInicial: string;
+    dataAgendadaFinal: string;
+    motivoEncerramento: string | null;   // 'SEM_RESPOSTA' | 'ATRASO' | null
     urgencia: string;            // 'baixa' | 'media' | 'alta'
     descricao: string;
 
@@ -40,6 +42,8 @@ export class PedidoModel {
         this.horaInicioAgendada = "";  
         this.horaFimAgendada = "";
         this.dataAgendadaInicial = "";
+        this.dataAgendadaFinal = "";
+        this.motivoEncerramento = null;
         this.urgencia = "baixa";
         this.descricao = "";
     }
