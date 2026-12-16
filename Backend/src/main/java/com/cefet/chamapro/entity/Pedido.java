@@ -67,6 +67,12 @@ public class Pedido {
     @Column(length = 10, nullable = true)
     private String urgencia;
 
+    // Preenchido quando o sistema encerra o pedido sozinho:
+    // "SEM_RESPOSTA" (profissional não aceitou a tempo -> CANCELADO) ou
+    // "ATRASO" (aceito mas não iniciado em até 15 min -> FINALIZADO).
+    @Column(length = 20, nullable = true)
+    private String motivoEncerramento;
+
     @Column(nullable = true)
     private LocalDate dataSugerida;
 
