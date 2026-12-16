@@ -36,7 +36,8 @@ export class InicioPage implements OnInit {
   textoBusca = '';
   filtroSelecionado = 'todos';
   carregando = true;
-  resultados: ResultadoBusca[] = [];
+  resultados: ResultadoBusca[] = [];   // os 3 mais próximos (o que aparece na tela)
+  private todos: ResultadoBusca[] = []; // todos os profissionais
   resultadosFiltrados: ResultadoBusca[] = [];
   enderecos: EnderecoModel[] = [];
   posicaoReferencia: PosicaoModel | null = null;
@@ -74,13 +75,15 @@ export class InicioPage implements OnInit {
     this.carregando = true;
 
     this.buscaService.carregar().subscribe({
-      next: async (dados) => {
+      next: (dados) => {
         this.enderecos = dados.enderecos;
-        this.resultados = dados.resultados;
+        this.todos = dados.resultados;
+        this.resultados = this.todos.slice(0, 3);
         this.carregando = false;
 
-        // Vai calcular a distância, ordenar e cortar para os 3 mais próximos
-        await this.definirPosicaoReferencia(false);
+        // Mostra já os profissionais; a distância (GPS) chega depois e só reordena.
+        // Sem o await, a lista não fica esperando o GPS (até 10 s no navegador).
+        this.definirPosicaoReferencia(false);
       },
       error: (err) => {
         console.log('Erro ao carregar resultados de busca:', err);
@@ -111,10 +114,10 @@ export class InicioPage implements OnInit {
     this.calcularDistancias();
     
     // Ordena do mais próximo para o mais distante
-    this.ordenarPorDistancia(this.resultados);
-    
-    // Corta o array para manter apenas os 3 primeiros
-    this.resultados = this.resultados.slice(0, 3);
+    this.ordenarPorDistancia(this.todos);
+
+    // Mostra só os 3 primeiros (a lista completa fica em this.todos)
+    this.resultados = this.todos.slice(0, 3);
   }
 
   // Esse profissional trabalha com Libras (característica de audição)?
@@ -190,7 +193,7 @@ export class InicioPage implements OnInit {
   }
 
   private calcularDistancias(): void {
-    for (const item of this.resultados) {
+    for (const item of this.todos) {
       if (this.posicaoReferencia === null) {
         item.distanciaKm = null;
         continue;
