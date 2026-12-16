@@ -65,10 +65,13 @@
             <span class="tag" *ngFor="let c of item.caracteristicasLida">{{ rotulo(c) }}</span>
           </div>
 
-          <div class="rating">
+          <div class="rating" *ngIf="item.totalAvaliacoes > 0">
             <ion-icon name="star"></ion-icon>
-            <span class="rating-value">{{ item.profissional.nota || 5.0 }}</span>
-            <span class="rating-count">(12)</span>
+            <span class="rating-value">{{ item.profissional.nota }}</span>
+            <span class="rating-count">({{ item.totalAvaliacoes }})</span>
+          </div>
+          <div class="rating" *ngIf="item.totalAvaliacoes === 0">
+            <span class="rating-count">Novo · sem avaliações</span>
           </div>
 
         </div>
