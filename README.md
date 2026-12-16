@@ -125,10 +125,9 @@ O arquivo `data.sql` cria o catálogo de serviços, as características e usuár
 
 ## Autores
 
-- Gabriel Miranda Nascimento - [@GabrielMiranda8](https://github.com/GabrielMiranda8)
-- Henrique Lelis Costa - [SEU_USUARIO](https://github.com/SEU_USUARIO)
+- Gabriel Miranda Nascimento 
+- Henrique Lelis Costa 
 
-**Orientador:** Dr. Maurílio Alves Martins da Costa
 CEFET-MG, Campus Timóteo
 
 ## Licença
