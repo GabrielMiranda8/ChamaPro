@@ -6,7 +6,7 @@
     <div class="header-info">
 
       <div>
-        <p class="welcome">Olá, 👋</p>
+        <p class="welcome">Olá,</p>
         <h2>{{ dados?.nome || '-' }}</h2>
       </div>
 
@@ -77,9 +77,12 @@
           <!-- Usa o nome do serviço real -->
           <p>{{ item.servico.nome }}</p>
 
-          <div class="rating">
+          <div class="rating" *ngIf="item.totalAvaliacoes > 0">
             <ion-icon name="star"></ion-icon>
-            <span>{{ item.profissional.nota || 5.0 }}</span>
+            <span>{{ item.profissional.nota }}</span>
+          </div>
+          <div class="rating" *ngIf="item.totalAvaliacoes === 0">
+            <span>Novo · sem avaliações</span>
           </div>
 
         </div>
