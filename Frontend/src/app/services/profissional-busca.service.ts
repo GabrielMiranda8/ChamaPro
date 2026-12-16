@@ -8,6 +8,7 @@ import { EnderecoModel } from '../model/endereco.model';
 import { CaracteristicaModel } from '../model/caracteristica.model';
 import { CaracteristicaUsuarioModel } from '../model/caracteristica-usuario.model';
 import { ProfissionalServicoModel } from '../model/profissional-servico.model';
+import { AvaliacaoModel } from '../model/avaliacao.model';
 
 import { UsuarioService } from './usuario.service';
 import { ServicoService } from './servico.service';
@@ -15,6 +16,7 @@ import { EnderecoService } from './endereco.service';
 import { ProfissionalServicoService } from './profissional-servico.service';
 import { CaracteristicaService } from './caracteristica.service';
 import { CaracteristicaUsuarioService } from './caracteristica-usuario.service';
+import { AvaliacaoService } from './avaliacao.service';
 
 // Uma linha da lista de profissionais (um profissional + um serviço que ele oferece)
 export interface ResultadoBusca {
@@ -23,6 +25,7 @@ export interface ResultadoBusca {
   servico: ServicoModel;
   distanciaKm: number | null;            // null = profissional sem coordenadas
   caracteristicasLida: CaracteristicaModel[]; // características com as quais ele trabalha
+  totalAvaliacoes: number;               // avaliações realmente recebidas (0 = ainda sem avaliação)
 }
 
 export interface DadosBusca {
@@ -45,6 +48,7 @@ export class ProfissionalBuscaService {
     private profissionalServicoService: ProfissionalServicoService,
     private caracteristicaService: CaracteristicaService,
     private caracteristicaUsuarioService: CaracteristicaUsuarioService,
+    private avaliacaoService: AvaliacaoService,
   ) { }
 
   carregar(): Observable<DadosBusca> {
@@ -58,8 +62,10 @@ export class ProfissionalBuscaService {
         .pipe(catchError(() => of([] as CaracteristicaModel[]))),
       caracteristicasUsuarios: this.caracteristicaUsuarioService.listar()
         .pipe(catchError(() => of([] as CaracteristicaUsuarioModel[]))),
+      avaliacoes: this.avaliacaoService.listar()
+        .pipe(catchError(() => of([] as AvaliacaoModel[]))),
     }).pipe(
-      map(({ profissionalServicos, usuarios, servicos, enderecos, caracteristicas, caracteristicasUsuarios }) => {
+      map(({ profissionalServicos, usuarios, servicos, enderecos, caracteristicas, caracteristicasUsuarios, avaliacoes }) => {
         const usuarioLogado = this.usuarioService.getUsuarioLogado();
         const resultados: ResultadoBusca[] = [];
 
@@ -105,7 +111,19 @@ export class ProfissionalBuscaService {
           // O popup do profissional lê "profissional.caracteristicas"
           profissional.caracteristicas = caracteristicasLida;
 
-          resultados.push({ ps, profissional, servico, distanciaKm: null, caracteristicasLida });
+          // Nota e quantidade vêm das avaliações de verdade (e não de um valor
+          // fixo do banco): sem avaliações, a nota fica 0 e o card mostra "Novo".
+          let soma = 0;
+          let totalAvaliacoes = 0;
+          for (const a of avaliacoes) {
+            if (a.alvoId === profissional.id) {
+              soma += a.nota;
+              totalAvaliacoes++;
+            }
+          }
+          profissional.nota = totalAvaliacoes > 0 ? Math.round((soma / totalAvaliacoes) * 10) / 10 : 0;
+
+          resultados.push({ ps, profissional, servico, distanciaKm: null, caracteristicasLida, totalAvaliacoes });
         }
 
         return { resultados, enderecos, caracteristicas };
