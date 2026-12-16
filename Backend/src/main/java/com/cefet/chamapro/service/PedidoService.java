@@ -1,5 +1,9 @@
 package com.cefet.chamapro.service;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.Optional;
 
@@ -47,39 +51,51 @@ public class PedidoService {
     @Autowired
     private CompromissoService compromissoService;
 
-    @Transactional(readOnly = true)
+    // O servidor roda em UTC; os horários dos pedidos são de Brasília.
+    private static final ZoneId FUSO = ZoneId.of("America/Sao_Paulo");
+    private static final long TOLERANCIA_MINUTOS = 15;
+    public static final String MOTIVO_SEM_RESPOSTA = "SEM_RESPOSTA";
+    public static final String MOTIVO_ATRASO = "ATRASO";
+
+    @Transactional
     public List<PedidoResponseDTO> listar() {
         List<Pedido> ps = pRepository.findAll();
+        aplicarExpiracoes(ps);
         return ps.stream().map(PedidoResponseDTO::new).toList();
     }
 
-    @Transactional(readOnly = true)
+    @Transactional
     public PedidoResponseDTO buscarPorId(String id) {
         Pedido p = pRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Pedido não encontrado. Id: " + id));
+        aplicarExpiracao(p, agora());
         return new PedidoResponseDTO(p);
     }
 
-    @Transactional(readOnly = true)
+    @Transactional
     public List<PedidoResponseDTO> listarPorProfissional(String idProfissional) {
         if (!profissionalRepository.existsById(idProfissional)) {
             throw new ResourceNotFoundException("Profissional não encontrado. Id: " + idProfissional);
         }
 
-        return pRepository.findByProfissional_Id(idProfissional)
-                .stream()
+        List<Pedido> pedidos = pRepository.findByProfissional_Id(idProfissional);
+        aplicarExpiracoes(pedidos);
+
+        return pedidos.stream()
                 .map(PedidoResponseDTO::new)
                 .toList();
     }
 
-    @Transactional(readOnly = true)
+    @Transactional
     public List<PedidoResponseDTO> listarPorCliente(String idCliente) {
         if (!clienteRepository.existsById(idCliente)) {
             throw new ResourceNotFoundException("Usuário não encontrado. Id: " + idCliente);
         }
 
-        return pRepository.findByCliente_Id(idCliente)
-                .stream()
+        List<Pedido> pedidos = pRepository.findByCliente_Id(idCliente);
+        aplicarExpiracoes(pedidos);
+
+        return pedidos.stream()
                 .map(PedidoResponseDTO::new)
                 .toList();
     }
@@ -92,20 +108,23 @@ public class PedidoService {
 
         List<Pedido> pedidos = pRepository.findByCliente_Id(idUsuario);
         pedidos.addAll(pRepository.findByProfissional_Id(idUsuario));
+        aplicarExpiracoes(pedidos);
 
         return pedidos.stream()
                 .map(PedidoResponseDTO::new)
                 .toList();
     }
 
-    @Transactional(readOnly = true)
+    @Transactional
     public List<PedidoResponseDTO> listarPorServico(String idServico) {
         if (!servicoRepository.existsById(idServico)) {
             throw new ResourceNotFoundException("Serviço não encontrado. Id: " + idServico);
         }
 
-        return pRepository.findByServico_Id(idServico)
-                .stream()
+        List<Pedido> pedidos = pRepository.findByServico_Id(idServico);
+        aplicarExpiracoes(pedidos);
+
+        return pedidos.stream()
                 .map(PedidoResponseDTO::new)
                 .toList();
     }
@@ -146,6 +165,8 @@ public class PedidoService {
     public PedidoResponseDTO aceitar(String id, AceitarPedidoDTO dto) {
         Pedido p = pRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Pedido não encontrado. Id: " + id));
+
+        aplicarExpiracao(p, agora());
 
         if (p.getStatus() != Status.PENDENTE) {
             throw new BusinessException("Só é possível aceitar um pedido que está pendente.");
@@ -189,6 +210,67 @@ public class PedidoService {
         return "baixa";
     }
 
+    // ─── Expiração automática ───────────────────────────────────────────────
+    // Roda toda vez que os pedidos são lidos, então o resultado fica certo
+    // mesmo que o servidor tenha ficado "dormindo" (plano gratuito do Render).
+
+    private LocalDateTime agora() {
+        return LocalDateTime.now(FUSO);
+    }
+
+    private void aplicarExpiracoes(List<Pedido> pedidos) {
+        LocalDateTime agora = agora();
+        for (Pedido p : pedidos) {
+            aplicarExpiracao(p, agora);
+        }
+    }
+
+    // Regra 1: pendente e o dia/hora sugeridos já passaram -> CANCELADO.
+    // Regra 2: aceito, mas 15 min depois do início agendado ainda não foi
+    //          iniciado -> FINALIZADO com motivo ATRASO (ambos podem avaliar).
+    private void aplicarExpiracao(Pedido p, LocalDateTime agora) {
+        if (p.getStatus() == Status.PENDENTE) {
+            if (p.getDataSugerida() == null) {
+                return;
+            }
+            LocalTime hora = p.getHoraSugerida() != null ? p.getHoraSugerida() : LocalTime.of(23, 59);
+            LocalDateTime limite = LocalDateTime.of(p.getDataSugerida(), hora);
+
+            if (agora.isAfter(limite)) {
+                p.setStatus(Status.CANCELADO);
+                p.setMotivoEncerramento(MOTIVO_SEM_RESPOSTA);
+                pRepository.save(p);
+            }
+            return;
+        }
+
+        if (p.getStatus() == Status.ACEITO) {
+            LocalDate dia;
+            LocalTime hora;
+
+            Compromisso c = p.getCompromisso();
+            if (c != null && c.isAtivo()) {
+                dia = c.getDataInicio();
+                hora = c.getHoraInicio();
+            } else {
+                dia = p.getDataSugerida();
+                hora = p.getHoraSugerida();
+            }
+
+            if (dia == null || hora == null) {
+                return;
+            }
+
+            LocalDateTime limite = LocalDateTime.of(dia, hora).plusMinutes(TOLERANCIA_MINUTOS);
+
+            if (agora.isAfter(limite)) {
+                p.setStatus(Status.FINALIZADO);
+                p.setMotivoEncerramento(MOTIVO_ATRASO);
+                pRepository.save(p);
+            }
+        }
+    }
+
     @Transactional
     public void excluir(String id) {
         if (!pRepository.existsById(id)) {
@@ -201,6 +283,8 @@ public class PedidoService {
     public PedidoResponseDTO atualizarStatus(String id) {
         Pedido p = pRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Pedido não encontrado. Id: " + id));
+
+        aplicarExpiracao(p, agora());
 
         if (p.getStatus() == Status.FINALIZADO) {
             throw new BusinessException("O pedido já está concluído e não pode ser atualizado.");
