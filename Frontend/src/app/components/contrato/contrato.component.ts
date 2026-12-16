@@ -101,9 +101,6 @@ export class ContratoComponent implements OnInit {
       next: (enderecos) => {
         if (enderecos.length > 0) {
           this.enderecoCliente = enderecos[0];
-        } else {
-          // sem endereço no perfil: já deixa "Outro endereço" selecionado
-          this.selecionarEndereco(false);
         }
       }
       ,
