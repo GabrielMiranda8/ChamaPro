@@ -33,16 +33,16 @@ ON CONFLICT (id) DO NOTHING;
 -- ── Usuários: base (tb_usuario) ──────────────────────────────────────
 -- Clientes "puros"
 INSERT INTO tb_usuario (id, nome, email, senha, cpf, dt_nasc, dt_conta, nota, tipo) VALUES
-('b2222222-0000-0000-0000-000000000001', 'Marcia',   'marcia@email.com',   '123456', '111.111.111-12', '1995-04-12', '2026-01-10 09:00:00', 5.0, 'CLIENTE'),
-('b2222222-0000-0000-0000-000000000002', 'Maurilio', 'maurilio@email.com', '123456', '222.222.222-23', '1990-08-23', '2026-02-14 15:30:00', 5.0, 'CLIENTE'),
-('b2222222-0000-0000-0000-000000000003', 'Marcelo',  'marcelo@email.com',  '123456', '333.333.333-34', '1998-11-02', '2026-03-01 18:45:00', 5.0, 'CLIENTE')
+('b2222222-0000-0000-0000-000000000001', 'Marcia',   'marcia@email.com',   '123456', '111.111.111-12', '1995-04-12', '2026-01-10 09:00:00', 0.0, 'CLIENTE'),
+('b2222222-0000-0000-0000-000000000002', 'Maurilio', 'maurilio@email.com', '123456', '222.222.222-23', '1990-08-23', '2026-02-14 15:30:00', 0.0, 'CLIENTE'),
+('b2222222-0000-0000-0000-000000000003', 'Marcelo',  'marcelo@email.com',  '123456', '333.333.333-34', '1998-11-02', '2026-03-01 18:45:00', 0.0, 'CLIENTE')
 ON CONFLICT (id) DO NOTHING;
 
 -- Profissionais (também são Usuario + Cliente, por causa da hierarquia JOINED)
 INSERT INTO tb_usuario (id, nome, email, senha, cpf, dt_nasc, dt_conta, nota, tipo) VALUES
-('c3333333-0000-0000-0000-000000000001', 'Carlos Eduardo Martins da Costa', 'carlos@email.com', '123456', '444.444.444-44', '1988-02-17', '2026-01-05 08:00:00', 4.8, 'PROFISSIONAL'),
-('c3333333-0000-0000-0000-000000000002', 'Kayo Raylander',   'kayo@email.com', '123456', '555.555.555-55', '1992-06-30', '2026-01-20 10:15:00', 4.9, 'PROFISSIONAL'),
-('c3333333-0000-0000-0000-000000000003', 'Caio Breder',  'rafael.oliveira@email.com', '123456', '666.666.666-66', '1985-09-09', '2026-02-02 14:00:00', 4.7, 'PROFISSIONAL')
+('c3333333-0000-0000-0000-000000000001', 'Carlos Eduardo Martins da Costa', 'carlos@email.com', '123456', '444.444.444-44', '1988-02-17', '2026-01-05 08:00:00', 0.0, 'PROFISSIONAL'),
+('c3333333-0000-0000-0000-000000000002', 'Kayo Raylander',   'kayo@email.com', '123456', '555.555.555-55', '1992-06-30', '2026-01-20 10:15:00', 0.0, 'PROFISSIONAL'),
+('c3333333-0000-0000-0000-000000000003', 'Caio Breder',  'rafael.oliveira@email.com', '123456', '666.666.666-66', '1985-09-09', '2026-02-02 14:00:00', 0.0, 'PROFISSIONAL')
 ON CONFLICT (id) DO NOTHING;
 
 
