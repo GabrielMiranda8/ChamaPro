@@ -31,4 +31,11 @@ ion-tab-button {
   }
 }
 
-
+@media (min-width: 768px) {
+  ion-tab-bar {
+    max-width: 500px;
+    margin: 0 auto;
+    left: 0;
+    right: 0;
+  }
+}
