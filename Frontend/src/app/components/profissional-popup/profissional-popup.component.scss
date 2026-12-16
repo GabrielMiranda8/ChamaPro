@@ -227,21 +227,8 @@ $radius-lg: 14px;
   display: flex;
   gap: 10px;
 
-  .btn-chat {
-    flex: 1;
-    --color: #{$text-dark};
-    --border-color: #{$border-color};
-    --border-width: 1.5px;
-    --border-style: solid;
-    --border-radius: 12px;
-    --background: #fff;
-    height: 50px;
-    font-weight: 600;
-    font-size: 15px;
-  }
-
   .btn-contratar {
-    flex: 2;
+    flex: 1;
     --background: #{$primary};
     --background-activated: #{$primary-dark};
     --border-radius: 12px;
@@ -250,8 +237,4 @@ $radius-lg: 14px;
     font-size: 15px;
     color: #fff;
   }
-}
-
-.btn-chat-em-breve {
-  opacity: 0.55;
 }

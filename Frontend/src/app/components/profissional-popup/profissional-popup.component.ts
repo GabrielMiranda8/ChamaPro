@@ -6,7 +6,6 @@ import {
   IonButton,
   IonIcon,
   ModalController,
-  ToastController,
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import {
@@ -18,7 +17,6 @@ import {
   starOutline,
   star,
   briefcaseOutline,
-  chatbubbleOutline,
 } from 'ionicons/icons';
 
 import { UsuarioModel } from 'src/app/model/usuario.model';
@@ -45,7 +43,6 @@ export class ProfissionalPopupComponent implements OnInit {
 
   constructor(
     private modalCtrl: ModalController,
-    private toastController: ToastController,
   ) {
     addIcons({
       closeOutline,
@@ -56,7 +53,6 @@ export class ProfissionalPopupComponent implements OnInit {
       starOutline,
       star,
       briefcaseOutline,
-      chatbubbleOutline,
     });
   }
 
@@ -93,21 +89,6 @@ export class ProfissionalPopupComponent implements OnInit {
 
   fechar() {
     this.modalCtrl.dismiss();
-  }
-
-  // ─── Chat ──────────────────────────────────────────────────────────────────
-
-  // O Chat ainda não foi implementado no backend (entidade Chat é só um
-  // placeholder vazio por enquanto). Por isso o botão fica visível mas não
-  // navega pra lugar nenhum - só avisa que a função está a caminho.
-  async abrirChat(): Promise<void> {
-    const toast = await this.toastController.create({
-      message: 'Chat em breve! Essa funcionalidade ainda está em desenvolvimento.',
-      duration: 2000,
-      color: 'medium',
-      position: 'top',
-    });
-    await toast.present();
   }
 
   // ─── Ver perfil completo ───────────────────────────────────────────────────
