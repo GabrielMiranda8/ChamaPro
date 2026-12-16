@@ -85,7 +85,7 @@ export class BuscaPage implements OnInit {
     this.carregando = true;
 
     this.buscaService.carregar().subscribe({
-      next: async (dados) => {
+      next: (dados) => {
         this.resultados = dados.resultados;
         this.enderecos = dados.enderecos;
         this.caracteristicas = dados.caracteristicas;
@@ -95,7 +95,10 @@ export class BuscaPage implements OnInit {
           this.aplicarFiltroDaUrl(this.filtroPendente);
         }
 
-        await this.definirPosicaoReferencia(false);
+        // Mostra a lista (e os filtros) na hora; o GPS chega depois e só reordena.
+        // Antes a lista esperava o GPS (até 10 s) para aparecer.
+        this.filtrarResultados();
+        this.definirPosicaoReferencia(false);
       },
       error: (err) => {
         console.log('Erro ao carregar resultados de busca:', err);
