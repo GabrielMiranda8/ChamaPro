@@ -1,0 +1,285 @@
+ion-content {
+  --background: var(--cp-fundo);
+  --padding-bottom: 24px;
+}
+
+.container {
+  padding: 56px 20px 24px;
+}
+
+h1 {
+  margin: 0 0 18px;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--cp-tinta);
+}
+
+// ─── Ordenar por ─────────────────────────────────────────────────────────────
+.filtro-ordenacao {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin: 0 -20px 18px;
+  padding: 2px 20px;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar { display: none; }
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    border: 1.5px solid var(--cp-borda);
+    border-radius: var(--cp-r-chip);
+    padding: 9px 16px;
+    background: var(--cp-card);
+    color: var(--cp-texto-2);
+    font-size: 14px;
+    font-weight: 600;
+
+    ion-icon { font-size: 15px; }
+
+    &.ativo {
+      background: var(--cp-laranja);
+      border-color: var(--cp-laranja);
+      color: #fff;
+    }
+  }
+}
+
+// ─── Card do pedido ──────────────────────────────────────────────────────────
+.pedido-card {
+  background: var(--cp-card);
+  border: 1px solid var(--cp-borda);
+  border-radius: var(--cp-r-card);
+  padding: 20px;
+  margin-bottom: 14px;
+  
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+
+  h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--cp-tinta);
+  }
+}
+
+.profissional {
+  margin: 4px 0 0;
+  color: var(--cp-texto-2);
+  font-size: 14px;
+}
+
+.valor {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: var(--cp-r-chip);
+  background: var(--cp-fundo);
+  color: var(--cp-tinta);
+  font-family: var(--cp-fonte-titulo);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.bottom {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--cp-borda);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.data {
+  color: var(--cp-texto-2);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+// ─── Status ──────────────────────────────────────────────────────────────────
+.status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: var(--cp-r-chip);
+  font-size: 13px;
+  font-weight: 700;
+
+  ion-icon { font-size: 16px; }
+
+  &.pendente  { color: var(--cp-texto-2);  background: #eef0f2; }
+  &.aceito    { color: var(--cp-laranja-escuro); background: var(--cp-laranja-suave); }
+  &.andamento { color: var(--cp-laranja-escuro); background: #ffe3d4; }
+  &.concluido { color: var(--cp-verde);    background: var(--cp-verde-suave); }
+  &.recusado  { color: var(--cp-vermelho); background: var(--cp-vermelho-suave); }
+  &.cancelado { color: var(--cp-texto-3);  background: #f1f1f2; }
+  &.atraso    { color: var(--cp-laranja-escuro); background: var(--cp-laranja-suave); }
+}
+
+.selo-atraso {
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--cp-r-chip);
+  background: var(--cp-laranja);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+
+  ion-icon { font-size: 15px; }
+}
+
+.aviso-motivo {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: var(--cp-r-chip);
+  background: var(--cp-laranja-suave);
+  color: var(--cp-laranja-escuro);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+// ─── Urgência + descrição ────────────────────────────────────────────────────
+.extras {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.urgencia {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: var(--cp-r-chip);
+  font-size: 13px;
+  font-weight: 700;
+
+  ion-icon { font-size: 14px; }
+}
+
+.urgencia-baixa { background: #eef0f2; color: var(--cp-texto-2); }
+.urgencia-media { background: var(--cp-laranja-suave); color: var(--cp-laranja-escuro); }
+.urgencia-alta  { background: var(--cp-laranja); color: #fff; }
+
+.seta {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: var(--cp-fundo);
+  color: var(--cp-texto-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease, background 0.2s ease, color 0.2s ease;
+
+  ion-icon { font-size: 18px; }
+
+  &.aberta {
+    transform: rotate(180deg);
+    background: var(--cp-laranja-suave);
+    color: var(--cp-laranja);
+  }
+}
+
+.descricao {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: var(--cp-r-btn);
+  background: var(--cp-fundo);
+
+  strong {
+    font-size: 13px;
+    color: var(--cp-tinta);
+  }
+
+  p {
+    margin: 4px 0 0;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--cp-texto-2);
+    white-space: pre-wrap;
+  }
+}
+
+// ─── Botões de ação: sempre laranja (cheio = ação principal, contorno = secundária)
+.chat,
+.cancelar,
+.avancar,
+.avaliar {
+  width: 100%;
+  margin-top: 12px;
+  padding: 13px;
+  border: 1.5px solid var(--cp-laranja);
+  border-radius: var(--cp-r-btn);
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  ion-icon { font-size: 18px; }
+}
+
+.avancar,
+.avaliar {
+  background: var(--cp-laranja);
+  color: #fff;
+}
+
+.chat,
+.cancelar {
+  background: transparent;
+  color: var(--cp-laranja);
+}
+
+.chat:active,
+.cancelar:active {
+  background: var(--cp-laranja-suave);
+}
+
+.acoes-profissional {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+
+  button {
+    flex: 1;
+    padding: 13px;
+    border: 1.5px solid var(--cp-laranja);
+    border-radius: var(--cp-r-btn);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .recusar {
+    background: transparent;
+    color: var(--cp-laranja);
+  }
+
+  .aceitar {
+    background: var(--cp-laranja);
+    color: #fff;
+  }
+}
+
+.vazio {
+  margin-top: 48px;
+  text-align: center;
+  color: var(--cp-texto-3);
+  font-size: 15px;
+}
