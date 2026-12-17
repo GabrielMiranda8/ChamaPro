@@ -2,7 +2,7 @@
 
 [Documentação do projeto](https://docs.google.com/document/d/1ldlD9r50mjYXmuNqMEv97IMSc48Yor9MBQDDlyBlptM/edit?usp=sharing)
 
-Vídeo de demonstração: [LINK_DO_VIDEO](COLOQUE_O_LINK_AQUI)
+Vídeo de demonstração: 
 
 ## Sobre
 
