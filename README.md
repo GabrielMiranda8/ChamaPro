@@ -22,7 +22,7 @@ O ChamaPro é um aplicativo mobile para solicitação e contratação de serviç
 - **Chat** em tempo real entre cliente e profissional
 - **Avaliações** mútuas após o serviço, com média no perfil
 - **Notificações** de pedidos e mensagens
-- **Acessibilidade**: filtro por profissionais que atendem pessoas com características específicas
+- **Acessibilidade**: filtro por profissionais que atendem pessoas com necessidades específicas
 - **Perfil** com foto, edição de dados e exclusão de conta
 
 ## Tecnologias
