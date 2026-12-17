@@ -77,11 +77,7 @@
         Conversar
       </button>
 
-      <!-- Ações do CLIENTE: só cancelar, enquanto o pedido ainda estiver ativo -->
-      <button *ngIf="pedidoEstaAtivo(pedido)" class="cancelar"
-        (click)="cancelarPedido(pedido)">
-        Cancelar pedido
-      </button>
+      
 
       <!-- Ações do PROFISSIONAL: aceitar/recusar quando pendente -->
       <div class="acoes-profissional" *ngIf="tipoUsuario === 'PROFISSIONAL' && pedido.status === 'PENDENTE' && pedido.idProfissional === dadosUsuario.id">
@@ -92,7 +88,12 @@
           Aceitar
         </button>
       </div>
-
+      <!-- Ações do CLIENTE: só cancelar, enquanto o pedido ainda estiver ativo -->
+      <button *ngIf="pedidoEstaAtivo(pedido)" class="cancelar"
+        (click)="cancelarPedido(pedido)">
+        Cancelar pedido
+      </button>
+      
       <!-- Ações do PROFISSIONAL: avançar etapa quando já aceito ou em andamento -->
       <button *ngIf="tipoUsuario === 'PROFISSIONAL' && (pedido.status === 'ACEITO' || pedido.status === 'EM_ANDAMENTO')"
         class="avancar" (click)="avancarPedido(pedido)">
