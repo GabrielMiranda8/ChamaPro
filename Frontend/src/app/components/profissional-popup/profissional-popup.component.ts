@@ -24,6 +24,8 @@ import { ServicoModel } from 'src/app/model/servico.model';
 import { ProfissionalServicoModel } from 'src/app/model/profissional-servico.model';
 
 import { ContratoComponent } from 'src/app/components/contrato/contrato.component';
+import { AvaliacaoService } from 'src/app/services/avaliacao.service';
+import { PedidoService } from 'src/app/services/pedido.service';
 @Component({
   selector: 'app-profissional-popup',
   templateUrl: './profissional-popup.component.html',
@@ -38,11 +40,14 @@ export class ProfissionalPopupComponent implements OnInit {
   @Input() cliente!: UsuarioModel;
 
   // Valores calculados/fixos exibidos no popup
-  totalServicos = 0;         // Futuramente virá do backend
-  disponibilidade = 'Seg a Sex, 8h – 18h'; // Futuramente virá do perfil
+  totalServicos = 0;         // pedidos FINALIZADOS do profissional
+  totalAvaliacoes = 0;       // avaliações realmente recebidas
+  notaMedia = 0;             // média dessas avaliações
 
   constructor(
     private modalCtrl: ModalController,
+    private avaliacaoService: AvaliacaoService,
+    private pedidoService: PedidoService,
   ) {
     addIcons({
       closeOutline,
@@ -56,7 +61,35 @@ export class ProfissionalPopupComponent implements OnInit {
     });
   }
 
-  ngOnInit(): void { }
+  ngOnInit(): void {
+    this.carregarReputacao();
+  }
+
+  // Nota, quantidade de avaliações e serviços prestados vêm dos dados reais
+  private carregarReputacao(): void {
+    if (!this.profissional?.id) {
+      return;
+    }
+
+    this.avaliacaoService.buscarPorAlvo(this.profissional.id).subscribe({
+      next: (avaliacoes) => {
+        this.totalAvaliacoes = avaliacoes.length;
+        let soma = 0;
+        for (const a of avaliacoes) {
+          soma += a.nota;
+        }
+        this.notaMedia = avaliacoes.length > 0 ? Math.round((soma / avaliacoes.length) * 10) / 10 : 0;
+      },
+      error: (err) => console.log('Erro ao carregar avaliações do profissional: ', err),
+    });
+
+    this.pedidoService.buscarPorProfissional(this.profissional.id).subscribe({
+      next: (pedidos) => {
+        this.totalServicos = pedidos.filter(p => p.status === 'FINALIZADO').length;
+      },
+      error: (err) => console.log('Erro ao carregar serviços do profissional: ', err),
+    });
+  }
 
   // ─── Abre o modal de Contratar em cima deste popup ─────────────────────────
 

@@ -49,7 +49,7 @@
         <ion-icon name="star-outline"></ion-icon>
         <span>Avaliação</span>
       </div>
-      <strong>{{ profissional?.nota || 5.0 }} <ion-icon name="star" class="star-inline"></ion-icon></strong>
+      <strong>{{ notaMedia | number:'1.1-1' }} <ion-icon name="star" class="star-inline"></ion-icon> ({{ totalAvaliacoes }})</strong>
     </div>
 
     <div class="stat-card">
@@ -60,12 +60,6 @@
       <strong>{{ totalServicos }}</strong>
     </div>
 
-  </div>
-
-  <!-- DISPONIBILIDADE -->
-  <div class="disponibilidade-card">
-    <p class="disp-label">Disponibilidade</p>
-    <p class="disp-valor">{{ disponibilidade }}</p>
   </div>
 
   <!-- PREÇO -->
